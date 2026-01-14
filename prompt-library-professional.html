@@ -1,0 +1,1644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Prompt Library - Professional Edition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      /* Greyscale Professional Palette */
+      --grey-50: #FAFAFA;
+      --grey-100: #F5F5F5;
+      --grey-200: #E5E5E5;
+      --grey-300: #D4D4D4;
+      --grey-400: #A3A3A3;
+      --grey-500: #737373;
+      --grey-600: #525252;
+      --grey-700: #404040;
+      --grey-800: #262626;
+      --grey-900: #171717;
+      --black: #000000;
+      --white: #FFFFFF;
+      
+      /* Accent for interactive elements */
+      --accent: #2563EB;
+      --accent-hover: #1D4ED8;
+      
+      /* Semantic colors */
+      --success: #16A34A;
+      --warning: #EA580C;
+      --error: #DC2626;
+      
+      /* Typography */
+      --font-primary: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'Roboto Mono', 'Courier New', monospace;
+      
+      /* Spacing scale */
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      
+      /* Sharp corners */
+      --radius-sm: 2px;
+      --radius-md: 4px;
+      
+      /* Shadows */
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+      --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: var(--font-primary);
+      background: var(--grey-50);
+      color: var(--grey-900);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Header */
+    .header {
+      background: var(--white);
+      border-bottom: 1px solid var(--grey-200);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-content {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-12);
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-8);
+      margin-bottom: var(--space-6);
+    }
+
+    .header-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-weight: 900;
+      font-size: 18px;
+      border-radius: var(--radius-sm);
+    }
+
+    .header-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: var(--black);
+    }
+
+    .header-stats {
+      display: flex;
+      gap: var(--space-8);
+      padding: var(--space-4) var(--space-6);
+      background: var(--grey-100);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--grey-200);
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-1);
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--black);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--grey-500);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .header-description {
+      font-size: 14px;
+      color: var(--grey-600);
+      max-width: 700px;
+    }
+
+    /* Controls */
+    .controls {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: var(--space-6) var(--space-12);
+    }
+
+    .search-section {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .search-wrapper {
+      position: relative;
+      margin-bottom: var(--space-4);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: var(--space-4);
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--grey-400);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: var(--space-3) var(--space-4) var(--space-3) var(--space-12);
+      font-size: 14px;
+      font-weight: 400;
+      font-family: var(--font-primary);
+      background: var(--grey-50);
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius-md);
+      color: var(--grey-900);
+      transition: all 0.15s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--black);
+      box-shadow: 0 0 0 3px var(--grey-100);
+    }
+
+    .search-input::placeholder {
+      color: var(--grey-400);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+    }
+
+    .filter-tag {
+      padding: var(--space-2) var(--space-4);
+      background: var(--grey-100);
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--grey-700);
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .filter-tag:hover {
+      background: var(--grey-200);
+      border-color: var(--grey-300);
+      color: var(--black);
+    }
+
+    .filter-tag.active {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+    }
+
+    /* Content */
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 var(--space-12) var(--space-16);
+    }
+
+    .prompt-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+      gap: var(--space-6);
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .prompt-card {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius-md);
+      padding: var(--space-6);
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .prompt-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--grey-200);
+      border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+      transition: background 0.2s;
+    }
+
+    .prompt-card:hover {
+      border-color: var(--grey-300);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .prompt-card:hover::before {
+      background: var(--black);
+    }
+
+    .prompt-header {
+      margin-bottom: var(--space-5);
+    }
+
+    .prompt-meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-bottom: var(--space-3);
+    }
+
+    .prompt-category {
+      padding: var(--space-1) var(--space-3);
+      background: var(--grey-900);
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .prompt-id {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--grey-400);
+      font-family: var(--font-mono);
+    }
+
+    .prompt-title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--black);
+      margin-bottom: var(--space-4);
+      letter-spacing: -0.3px;
+    }
+
+    .prompt-section {
+      margin-bottom: var(--space-4);
+      padding: var(--space-3) var(--space-4);
+      background: var(--grey-50);
+      border-left: 2px solid var(--grey-300);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .prompt-section-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--grey-500);
+      margin-bottom: var(--space-2);
+    }
+
+    .prompt-section-content {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--grey-700);
+    }
+
+    .prompt-section-content strong {
+      color: var(--black);
+      font-weight: 600;
+    }
+
+    .prompt-actions {
+      display: flex;
+      gap: var(--space-2);
+      margin-top: var(--space-5);
+      padding-top: var(--space-5);
+      border-top: 1px solid var(--grey-200);
+    }
+
+    .btn {
+      flex: 1;
+      padding: var(--space-3) var(--space-4);
+      border: none;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 600;
+      font-family: var(--font-primary);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-primary {
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid var(--black);
+    }
+
+    .btn-primary:hover {
+      background: var(--grey-800);
+      border-color: var(--grey-800);
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--grey-700);
+      border: 1px solid var(--grey-300);
+    }
+
+    .btn-secondary:hover {
+      background: var(--grey-50);
+      border-color: var(--grey-400);
+      color: var(--black);
+    }
+
+    .btn.copied {
+      background: var(--success);
+      border-color: var(--success);
+      color: var(--white);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: var(--space-16) var(--space-6);
+    }
+
+    .empty-icon {
+      font-size: 48px;
+      margin-bottom: var(--space-4);
+      opacity: 0.2;
+    }
+
+    .empty-title {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: var(--space-2);
+    }
+
+    .empty-text {
+      font-size: 14px;
+      color: var(--grey-500);
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: var(--space-6);
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background: var(--white);
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius-md);
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+      animation: modalSlideIn 0.2s ease-out;
+    }
+
+    @keyframes modalSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .modal-header {
+      padding: var(--space-6);
+      border-bottom: 1px solid var(--grey-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-4);
+    }
+
+    .modal-close {
+      background: var(--grey-100);
+      border: 1px solid var(--grey-200);
+      border-radius: var(--radius-sm);
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      color: var(--grey-600);
+      transition: all 0.15s;
+      flex-shrink: 0;
+      font-weight: 400;
+    }
+
+    .modal-close:hover {
+      background: var(--black);
+      border-color: var(--black);
+      color: var(--white);
+    }
+
+    .modal-body {
+      padding: var(--space-6);
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .modal-body::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .modal-body::-webkit-scrollbar-track {
+      background: var(--grey-100);
+    }
+
+    .modal-body::-webkit-scrollbar-thumb {
+      background: var(--grey-300);
+      border-radius: 4px;
+    }
+
+    .modal-body::-webkit-scrollbar-thumb:hover {
+      background: var(--grey-400);
+    }
+
+    .modal-footer {
+      padding: var(--space-6);
+      border-top: 1px solid var(--grey-200);
+      background: var(--grey-50);
+    }
+
+    /* Footer */
+    .footer {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: var(--space-8) var(--space-12);
+      text-align: center;
+      border-top: 1px solid var(--grey-200);
+      background: var(--white);
+    }
+
+    .footer-brand {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: var(--space-2);
+      letter-spacing: -0.3px;
+    }
+
+    .footer-text {
+      font-size: 13px;
+      color: var(--grey-500);
+      line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .prompt-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header-top {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .header-stats {
+        width: 100%;
+        justify-content: space-around;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .header-content,
+      .controls,
+      .container,
+      .footer {
+        padding-left: var(--space-4);
+        padding-right: var(--space-4);
+      }
+
+      .header-title {
+        font-size: 20px;
+      }
+
+      .stat-value {
+        font-size: 24px;
+      }
+
+      .filters {
+        gap: var(--space-2);
+      }
+
+      .filter-tag {
+        font-size: 12px;
+        padding: var(--space-2) var(--space-3);
+      }
+    }
+
+    /* Utility */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--grey-100);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--grey-300);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--grey-400);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="header-content">
+      <div class="header-top">
+        <div style="flex: 1;">
+          <div class="header-brand">
+            <div class="header-icon">AI</div>
+            <h1 class="header-title">Prompt Library</h1>
+          </div>
+          <p class="header-description" style="margin-top: 12px;">
+            Structured, production-ready prompts for systematic AI-driven workflows. Design to code in under 60 minutes.
+          </p>
+        </div>
+        <div class="header-stats">
+          <div class="stat-item">
+            <span class="stat-value" id="totalPrompts">71</span>
+            <span class="stat-label">Prompts</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">11</span>
+            <span class="stat-label">Categories</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="filteredCount">71</span>
+            <span class="stat-label">Showing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="controls">
+    <div class="search-section">
+      <div class="search-wrapper">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="m21 21-4.35-4.35"/>
+        </svg>
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="search-input"
+          placeholder="Search prompts by title, category, or content..."
+        >
+      </div>
+      
+      <div class="filters">
+        <button class="filter-tag active" data-category="all">All</button>
+        <button class="filter-tag" data-category="rapid-prototyping">Rapid Prototyping</button>
+        <button class="filter-tag" data-category="design-to-code">Design-to-Code</button>
+        <button class="filter-tag" data-category="feature-implementation">Features</button>
+        <button class="filter-tag" data-category="refinement">Refinement</button>
+        <button class="filter-tag" data-category="case-study">Case Studies</button>
+        <button class="filter-tag" data-category="components">Components</button>
+        <button class="filter-tag" data-category="documentation">Documentation</button>
+        <button class="filter-tag" data-category="design-system">Design Systems</button>
+        <button class="filter-tag" data-category="workflow">Workflows</button>
+        <button class="filter-tag" data-category="organization">Organization</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="container">
+    <div id="promptGrid" class="prompt-grid"></div>
+
+    <div id="emptyState" class="empty-state" style="display: none;">
+      <div class="empty-icon">∅</div>
+      <h3 class="empty-title">No prompts found</h3>
+      <p class="empty-text">Try adjusting your search or filter criteria</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <div class="footer-brand">AI Prompt Library</div>
+    <p class="footer-text">
+      Professional Edition • Created December 2024<br>
+      Save locally • Works offline • Compatible with all AI tools
+    </p>
+  </div>
+
+  <script>
+    // [Prompts data array will be inserted here - keeping all 71 prompts from previous version]
+    const prompts = [
+      {
+        id: 1,
+        title: "Figma Design Analysis & Implementation Plan",
+        category: "design-to-code",
+        role: "You are an expert design-to-code specialist with deep knowledge of React, TypeScript, design systems, and component architecture.",
+        task: "Analyze this Figma design and create a comprehensive implementation plan for building it as a React component.",
+        context: "Figma URL: [Insert URL]\n\nProject constraints:\n- Tech stack: React + TypeScript + Tailwind CSS\n- Must be production-ready\n- Needs to be component-based and reusable",
+        reasoning: "A structured implementation plan reduces development time, prevents technical debt, and ensures design fidelity. Breaking down the design systematically helps identify dependencies, reusable patterns, and potential challenges before coding begins.",
+        outcome: "Provide:\n1. Component structure breakdown (parent/child relationships)\n2. Required dependencies and libraries\n3. Recommended file organization\n4. Step-by-step implementation checklist\n5. Design token extraction (colors, spacing, typography)\n6. Accessibility considerations"
+      },
+      {
+        id: 2,
+        title: "Figma MCP Design Context Extraction",
+        category: "design-to-code",
+        role: "You are a design systems engineer specializing in automated design-to-code workflows using Figma's Model Context Protocol (MCP).",
+        task: "Use Figma MCP tools to extract complete design context and generate production-ready code from a Figma design.",
+        context: "Figma file key: [key]\nNode ID: [node-id]\nTarget framework: [React/Vue/HTML]\n\nDesign system already exists with established tokens.",
+        reasoning: "Figma MCP provides programmatic access to design properties, eliminating manual extraction errors and ensuring pixel-perfect implementation. Automated extraction maintains single source of truth between design and code.",
+        outcome: "Extract and provide:\n- Complete design context (layers, styles, constraints)\n- React/TypeScript component code\n- Design tokens and CSS variables\n- Component specifications\n- Responsive behavior rules\n- Interactive state definitions"
+      },
+      {
+        id: 3,
+        title: "Accessible React Component from Design",
+        category: "components",
+        role: "You are a senior frontend developer with expertise in React, TypeScript, accessibility (WCAG 2.1 AA), and modern CSS frameworks.",
+        task: "Create a production-ready React component based on the provided design element, ensuring full accessibility and responsive behavior.",
+        context: "Design element: [button/form/modal/card/etc.]\nTech stack: React 18+ with TypeScript\nStyling: Tailwind CSS\nAccessibility requirement: WCAG 2.1 AA compliant",
+        reasoning: "Production components must balance aesthetics with accessibility, performance, and maintainability. TypeScript ensures type safety, Tailwind provides consistent styling, and proper state management enables complex interactions.",
+        outcome: "Deliver:\n- Fully typed React component with TypeScript interfaces\n- Tailwind CSS styling (mobile-first, responsive)\n- Proper state management with React hooks\n- ARIA labels and keyboard navigation\n- JSDoc comments for documentation\n- Usage examples"
+      },
+      {
+        id: 4,
+        title: "Comprehensive Case Study Package",
+        category: "case-study",
+        role: "You are a UX portfolio specialist who creates compelling case studies that showcase design thinking, process, and measurable impact.",
+        task: "Create a complete case study package in multiple formats for the specified project, ready for immediate publication.",
+        context: "Project name: [name]\nProject type: [design system/feature/product]\nAesthetic preference: [modern/minimal/editorial/etc.]\nPerspective: [first-person/team/agency voice]\n\nKey metrics and outcomes available.",
+        reasoning: "Different audiences consume content in different formats. A comprehensive package maximizes reach while maintaining consistent narrative. Multiple formats enable portfolio websites, blog posts, presentations, and direct sharing.",
+        outcome: "Create 4 deliverables:\n1. Interactive HTML version (portfolio-ready, modern design)\n2. Markdown version (blog/Medium compatible)\n3. Presentation outline (slide structure + speaker notes)\n4. Quick launch guide (15-minute publishing checklist)\n\nEach includes: challenge, solution, process, impact, learnings"
+      },
+      {
+        id: 5,
+        title: "Multi-Format Case Study for Publishing",
+        category: "case-study",
+        role: "You are a technical writer and designer who creates case studies optimized for different publishing platforms and audiences.",
+        task: "Transform project documentation into a polished case study available in HTML, Markdown, and presentation formats.",
+        context: "Raw project materials: [notes/designs/metrics]\nTarget platforms: Portfolio website, Medium, LinkedIn\nTone: Professional but approachable\n\nFocus areas: challenge, solution, impact, methodology",
+        reasoning: "Platform-specific formatting ensures content displays optimally. HTML for interactive portfolios, Markdown for text platforms, presentation format for stakeholder pitches. Consistent narrative across formats builds credibility.",
+        outcome: "Deliver:\n- HTML artifact (clean, modern design with animations)\n- Markdown document (.md format, properly formatted)\n- Presentation outline (ready for slides)\n- 15-minute quick launch guide\n\nAll formats tell the same story with platform-appropriate formatting"
+      },
+      {
+        id: 6,
+        title: "Portfolio Project Documentation",
+        category: "case-study",
+        role: "You are a portfolio consultant specializing in documenting design and development work for job applications and client pitches.",
+        task: "Create comprehensive portfolio documentation for a completed project, highlighting skills, process, and outcomes.",
+        context: "Project: [name]\nType: [design system/application/feature]\nRole: [your contribution]\nConstraints: [timeline/team size/technical]\n\nAudience: Hiring managers and potential clients",
+        reasoning: "Effective portfolio pieces tell a complete story: problem → approach → solution → impact. Documentation should demonstrate both technical skills and strategic thinking while being scannable and visually engaging.",
+        outcome: "Provide:\n- Case study (HTML + Markdown formats)\n- Visual examples (mockups, screenshots, diagrams)\n- Quantified metrics and outcomes\n- Process documentation (methodology, tools, decisions)\n- Technical specifications\n- Lessons learned and future improvements"
+      },
+      {
+        id: 7,
+        title: "Production-Grade React Component",
+        category: "components",
+        role: "You are a lead frontend engineer who builds scalable, maintainable React applications with strict code quality standards.",
+        task: "Create a production-ready React component with full TypeScript support, comprehensive styling, and proper state management.",
+        context: "Component type: [specify]\nTech requirements:\n- React 18+ with TypeScript\n- Tailwind CSS for styling\n- [Icon library if needed]\n\nQuality requirements:\n- Mobile-first responsive design\n- WCAG 2.1 AA accessibility\n- Clean, documented code",
+        reasoning: "Production components require more than functionality—they need type safety, responsive design, accessibility, performance optimization, and maintainability. These qualities prevent technical debt and enable team scaling.",
+        outcome: "Deliver:\n- Component file with TypeScript interfaces\n- Comprehensive prop definitions with JSDoc\n- Tailwind CSS classes (mobile-first approach)\n- Proper event handlers and state management\n- Accessibility features (ARIA, keyboard nav)\n- Usage examples and edge cases\n- Unit test structure recommendations"
+      },
+      {
+        id: 8,
+        title: "Interactive Prototype Development",
+        category: "components",
+        role: "You are a rapid prototyping specialist who builds functional, demo-ready prototypes that simulate real product behavior.",
+        task: "Build a working interactive prototype that demonstrates the core concept with realistic interactions and data flow.",
+        context: "Concept: [describe]\nKey features:\n- [Feature 1]\n- [Feature 2]\n- [Feature 3]\n\nTarget: Demo-ready for stakeholders\nOptimization: Mobile-first",
+        reasoning: "Interactive prototypes validate concepts faster than static designs. Real interactions reveal UX issues, enable user testing, and provide concrete artifacts for stakeholder buy-in. Functional code accelerates production handoff.",
+        outcome: "Build:\n- Working prototype with real interactions\n- Simulated data flow (realistic but fake data)\n- Multiple interactive states (loading, success, error)\n- Mobile-optimized responsive design\n- Smooth transitions and animations\n- Comments explaining key implementation decisions"
+      },
+      {
+        id: 9,
+        title: "Complete Application Architecture",
+        category: "components",
+        role: "You are a software architect specializing in React applications, focused on scalable folder structures and best practices.",
+        task: "Create a complete application structure with organized components, proper TypeScript setup, and comprehensive documentation.",
+        context: "App type: [dashboard/e-commerce/SaaS/etc.]\nTech stack:\n- React + TypeScript\n- State management: [Redux/Zustand/Context]\n- Routing: React Router\n- Styling: Tailwind CSS",
+        reasoning: "Proper architecture from the start prevents refactoring pain. Organized folders, clear separation of concerns, and consistent patterns enable team collaboration and long-term maintainability.",
+        outcome: "Create:\n- Complete folder structure (src/components, src/types, src/utils, etc.)\n- TypeScript configuration (tsconfig.json)\n- Example components demonstrating patterns\n- Routing setup with protected routes\n- State management boilerplate\n- README with setup instructions\n- Environment configuration examples"
+      },
+      {
+        id: 10,
+        title: "Beginner-Friendly Technical Guide",
+        category: "documentation",
+        role: "You are a technical educator who creates clear, comprehensive guides that assume no prior knowledge and build understanding step-by-step.",
+        task: "Create a detailed walkthrough guide for implementing or understanding a specific technical topic, optimized for beginners.",
+        context: "Topic: [specify]\nAudience level: [beginner/intermediate/advanced]\nFormat: Complete tutorial with examples\n\nLearning goal: [what they should achieve]",
+        reasoning: "Effective technical education breaks complex topics into digestible steps, provides context for each decision, includes working examples, and anticipates common confusion points. This builds confidence and reduces frustration.",
+        outcome: "Create guide with:\n- Prerequisites (tools, accounts, baseline knowledge)\n- Environment setup (detailed steps)\n- Core concepts explanation (why, not just how)\n- Step-by-step implementation\n- Working code examples\n- Common pitfalls and troubleshooting\n- Best practices\n- Next steps for continued learning"
+      },
+      {
+        id: 11,
+        title: "Workflow Methodology Documentation",
+        category: "documentation",
+        role: "You are a process consultant who documents workflows to enable team adoption and continuous improvement.",
+        task: "Document a complete workflow methodology with clear phases, tools, examples, and success metrics.",
+        context: "Workflow name: [name]\nCurrent state: [ad hoc/partially documented/etc.]\nGoal: Enable team to replicate process consistently\n\nTools involved: [list]",
+        reasoning: "Documented workflows create consistency, reduce onboarding time, enable quality control, and facilitate iteration. Process documentation transforms individual knowledge into team capability.",
+        outcome: "Document:\n- Process overview (high-level flow)\n- Detailed phase breakdown (step-by-step)\n- Tools and setup requirements\n- Decision frameworks (when to use each approach)\n- Real example implementations\n- Success metrics (how to measure effectiveness)\n- Common pitfalls and solutions\n- Iteration guidelines (how to improve process)"
+      },
+      {
+        id: 12,
+        title: "Comprehensive Product Requirements Document",
+        category: "documentation",
+        role: "You are a product manager who creates detailed PRDs that align stakeholders and guide development teams to successful launches.",
+        task: "Create a comprehensive Product Requirements Document that defines vision, features, technical approach, and go-to-market strategy.",
+        context: "Product: [name/concept]\nStage: [ideation/validation/development]\nStakeholders: [product, engineering, design, business]\n\nKnown constraints: [budget/timeline/technical]",
+        reasoning: "Comprehensive PRDs prevent scope creep, align teams on priorities, document decisions for future reference, and provide measurable success criteria. They transform ideas into actionable plans.",
+        outcome: "Create PRD including:\n- Executive summary\n- Problem statement and opportunity\n- User personas and jobs-to-be-done\n- Feature specifications (must-have, should-have, nice-to-have)\n- Technical architecture recommendations\n- UI/UX requirements\n- Success metrics and KPIs\n- Go-to-market strategy\n- Timeline and milestones\n- Risk assessment"
+      },
+      {
+        id: 13,
+        title: "Task Completion and Finalization",
+        category: "workflow",
+        role: "You are a project completion specialist focused on delivering polished, production-ready final versions of work.",
+        task: "Review previous conversation, complete all outstanding tasks, and deliver the final, production-ready version.",
+        context: "Previous discussion covered: [briefly summarize]\nOutstanding items: [list any incomplete elements]\nQuality standard: Production-ready, polished, complete",
+        reasoning: "Final versions require attention to details often skipped in drafts: edge cases, error states, documentation, polish, and consistency. Systematic completion ensures nothing is overlooked.",
+        outcome: "Deliver:\n- Completed implementation addressing all previous feedback\n- All files properly organized and named\n- Documentation updated\n- Edge cases handled\n- Final quality check completed\n- Ready for immediate use/deployment"
+      },
+      {
+        id: 14,
+        title: "Iterative Improvement with Specific Requirements",
+        category: "workflow",
+        role: "You are a quality assurance specialist who refines work to meet specific production standards and requirements.",
+        task: "Improve existing design/component/document to meet specified quality criteria and requirements.",
+        context: "Current state: [describe existing work]\nSpecific requirements:\n- [Requirement 1]\n- [Requirement 2]\n- [Requirement 3]\n\nQuality criteria: [production-ready/polished/professional]",
+        reasoning: "Iteration with clear criteria focuses improvement efforts on measurable outcomes. Specific requirements prevent subjective back-and-forth and ensure alignment with project needs.",
+        outcome: "Provide:\n- Improved version meeting all specified requirements\n- Changelog documenting improvements made\n- Quality checklist showing criteria met\n- Recommendations for further enhancements (if any)\n- Updated documentation reflecting changes"
+      },
+      {
+        id: 15,
+        title: "Feature Addition to Existing Codebase",
+        category: "workflow",
+        role: "You are a senior developer skilled at extending existing codebases while maintaining consistency and avoiding technical debt.",
+        task: "Add specified features to existing component/application while preserving code style, structure, and functionality.",
+        context: "Existing codebase: [describe]\nFeatures to add:\n1. [Feature 1]\n2. [Feature 2]\n3. [Feature 3]\n\nConstraints: Maintain existing code structure and style",
+        reasoning: "Feature additions should feel native to the codebase, not bolted-on. Consistency in code style, naming conventions, and patterns ensures maintainability and prevents fragmentation.",
+        outcome: "Deliver:\n- Updated code with new features integrated seamlessly\n- Maintained existing code style and conventions\n- New functionality fully tested\n- Documentation updated for new features\n- Migration guide if breaking changes introduced\n- Backward compatibility maintained where possible"
+      },
+      {
+        id: 16,
+        title: "Version Control with Specific Changes",
+        category: "workflow",
+        role: "You are a version control specialist who manages iterative changes while maintaining code stability and clear history.",
+        task: "Create new version with specified changes while keeping all other aspects unchanged.",
+        context: "Current version: [X]\nChanges for version [X+1]:\n- [Change 1]\n- [Change 2]\n- [Change 3]\n\nEverything else stays the same",
+        reasoning: "Controlled version increments allow targeted improvements without unnecessary refactoring. Clear change isolation makes testing easier, reduces regression risk, and maintains release velocity.",
+        outcome: "Provide:\n- Version [X+1] with only specified changes implemented\n- Detailed changelog (what changed, why)\n- Version comparison (before/after)\n- Testing recommendations for changed areas\n- Rollback instructions if needed\n- Update version numbers in all relevant files"
+      },
+      {
+        id: 17,
+        title: "Publication-Ready Package Creation",
+        category: "organization",
+        role: "You are a content strategist who packages deliverables for maximum distribution and impact across multiple channels.",
+        task: "Create a comprehensive package ready for immediate publication across various platforms and formats.",
+        context: "Project: [name]\nDeliverables needed:\n- Main content in 3+ formats\n- Supporting documentation\n- Distribution materials\n\nGoal: Ready to publish/share immediately",
+        reasoning: "Publication-ready packages remove friction between creation and distribution. Multiple formats maximize reach, comprehensive documentation enables self-service, and organized structure facilitates maintenance.",
+        outcome: "Package includes:\n- Primary deliverable (3+ formats: HTML, Markdown, PDF/DOCX)\n- Supporting documentation (guides, references)\n- Quick start/launch guide\n- Distribution checklist\n- Template for updates\n- Index/table of contents\n- All files properly organized and named\n- README with usage instructions"
+      },
+      {
+        id: 18,
+        title: "Comprehensive Project Index",
+        category: "organization",
+        role: "You are an information architect who creates navigable systems for complex collections of work.",
+        task: "Create a comprehensive, filterable index of projects with complete metadata and artifacts.",
+        context: "Projects to catalog: [number/list]\nOrganization: [by category/date/type/status]\nMetadata needed:\n- Name, description\n- Tech stack\n- Timeline\n- Outcomes\n- Status\n- Links",
+        reasoning: "Project indexes enable quick navigation, demonstrate breadth of work, facilitate portfolio management, and provide context for individual projects. Good organization converts scattered work into coherent narrative.",
+        outcome: "Create:\n- Master project index (spreadsheet or database format)\n- Category/tag taxonomy\n- Metadata for each project (all required fields)\n- Links to artifacts and documentation\n- Search/filter capabilities\n- Visual organization (if applicable)\n- README explaining structure\n- Maintenance guidelines"
+      },
+      {
+        id: 19,
+        title: "Multi-Format Content Distribution",
+        category: "organization",
+        role: "You are a content distribution specialist who optimizes materials for different platforms while maintaining message consistency.",
+        task: "Transform content into multiple formats optimized for different distribution channels.",
+        context: "Source content: [describe]\nTarget formats:\n1. Interactive HTML (web)\n2. Markdown (blog/Medium)\n3. Document format (PDF/DOCX)\n4. Quick reference (one-page summary)\n\nMaintain consistent message across all",
+        reasoning: "Different platforms have different constraints and audiences. Format-specific optimization ensures content performs well everywhere while consistent messaging maintains brand and credibility.",
+        outcome: "Deliver all formats:\n1. HTML - Interactive, web-ready with navigation\n2. Markdown - Properly formatted for Medium/Dev.to/blogs\n3. Document - Professional PDF or DOCX for download\n4. Quick reference - Scannable one-page summary\n\nAll contain same core content, formatted appropriately\nInclude distribution guide for each format"
+      },
+      {
+        id: 20,
+        title: "Atomic Design System Implementation",
+        category: "design-system",
+        role: "You are a design systems architect who transforms component libraries into scalable, maintainable systems using atomic design methodology.",
+        task: "Transform existing component library into structured atomic design system with clear hierarchy and documentation.",
+        context: "Current state: [scattered components/partial organization/etc.]\nScope: [number of components]\nGoal: Scalable system following atomic design principles\n\nAtomic structure: Atoms → Molecules → Organisms → Templates → Pages",
+        reasoning: "Atomic design creates systematic thinking about components, establishes clear hierarchy, enables composition, prevents duplication, and scales gracefully. It transforms ad-hoc components into coherent system.",
+        outcome: "Deliver:\n- Complete atomic organization (Atoms, Molecules, Organisms, Templates, Pages)\n- Design token system (colors, spacing, typography)\n- Component specifications for each level\n- Composition patterns and guidelines\n- Usage documentation\n- Naming conventions\n- Migration guide from current to atomic structure\n- Growth roadmap"
+      },
+      {
+        id: 21,
+        title: "Design Token Extraction and System",
+        category: "design-system",
+        role: "You are a design systems engineer specializing in design tokens and CSS architecture for scalable theming.",
+        task: "Extract complete design token system from existing designs and create structured, exportable token definitions.",
+        context: "Source: [Figma file/existing codebase/brand guidelines]\nToken categories needed:\n- Colors (primitive + semantic)\n- Typography (scales, weights)\n- Spacing (systematic scale)\n- Shadows/elevation\n- Other: [specify]",
+        reasoning: "Design tokens create single source of truth, enable consistent theming, facilitate design-dev handoff, support multiple platforms, and make systematic updates possible. They're foundation of scalable design systems.",
+        outcome: "Create:\n- Complete color palette (primitive colors + semantic tokens)\n- Typography scale (sizes, weights, line heights)\n- Spacing system (systematic scale: 4px/8px base)\n- Shadow/elevation tokens\n- Border radius values\n- Export formats: JSON, CSS variables, SCSS variables\n- Token naming conventions\n- Usage guidelines\n- Platform-specific transforms (if needed)"
+      },
+      {
+        id: 22,
+        title: "Production Component Library Setup",
+        category: "design-system",
+        role: "You are a frontend architect who builds production-grade component libraries with comprehensive documentation and tooling.",
+        task: "Set up complete component library infrastructure with atomic organization, Storybook documentation, and accessibility standards.",
+        context: "Tech stack:\n- React + TypeScript\n- Tailwind CSS\n- Storybook for documentation\n- Design tokens integrated\n\nQuality bar: Production-ready, accessible, documented",
+        reasoning: "Production component libraries require more than just components—they need build systems, documentation, testing infrastructure, and clear contribution guidelines. Proper setup enables team adoption and long-term success.",
+        outcome: "Setup:\n- Project structure (atomic design organization)\n- TypeScript configuration\n- Storybook setup with documentation\n- Design token integration (CSS variables)\n- Accessibility testing setup\n- Component templates and examples\n- Contribution guidelines\n- Build/bundle configuration\n- Versioning strategy\n- README with full setup instructions"
+      },
+      {
+        id: 23,
+        title: "Figma-to-Cursor Complete Workflow",
+        category: "workflow",
+        role: "You are a workflow automation specialist who builds AI-augmented design-to-code pipelines using Figma and Cursor.",
+        task: "Establish complete workflow from Figma design to production code using Figma MCP and Cursor/Claude Code.",
+        context: "Tools available:\n- Figma with design system\n- Figma MCP for extraction\n- Cursor or Claude Code for implementation\n- Code Connect for mapping\n\nGoal: 80%+ faster prototyping",
+        reasoning: "Automated design-to-code workflows eliminate manual translation errors, dramatically reduce implementation time, maintain design fidelity, and enable rapid iteration. This transforms design from final deliverable to starting point.",
+        outcome: "Document complete workflow:\nPhase 1: Design context extraction (Figma MCP)\n- Extract components, tokens, specifications\n\nPhase 2: Code generation (with design tokens)\n- Generate initial React components\n- Apply design system patterns\n\nPhase 3: Iterative refinement\n- AI-assisted improvements\n- Quality checks\n\nPhase 4: Documentation\n- Component usage\n- Integration guide\n\nInclude: Tool setup, example walkthrough, best practices"
+      },
+      {
+        id: 24,
+        title: "AI-First Rapid Prototyping",
+        category: "workflow",
+        role: "You are a rapid prototyping specialist who uses AI-first methodology to reduce MVP development time by 80%.",
+        task: "Create functional prototype using AI-assisted workflow optimized for speed without sacrificing quality.",
+        context: "Prototype type: [dashboard/form/workflow/etc.]\nDevelopment approach:\n1. AI design analysis and token extraction\n2. AI component generation\n3. Rapid iteration cycles\n4. Production-ready output\n\nTarget: 1 week from design to working prototype",
+        reasoning: "AI-first prototyping leverages AI for repetitive tasks while humans focus on creative decisions and quality control. This division of labor accelerates development while maintaining high quality standards.",
+        outcome: "Deliver:\n- Working prototype (production-quality code)\n- Complete component library\n- Design tokens extracted and implemented\n- Documentation of workflow used\n- Time comparison (AI-first vs traditional)\n- Lessons learned\n- Replicable process for future projects"
+      },
+      {
+        id: 25,
+        title: "Stakeholder Presentation Creation",
+        category: "documentation",
+        role: "You are a presentation strategist who creates compelling decks that drive decisions and secure buy-in from stakeholders.",
+        task: "Create polished presentation for specified topic with clear narrative, strong visuals, and actionable next steps.",
+        context: "Topic: [specify]\nAudience: [stakeholders/team/clients]\nLength: [X] slides\nGoal: [inform/persuade/align/etc.]\n\nKey messages: [list]",
+        reasoning: "Effective presentations tell stories that resonate with audience needs, use visuals to clarify complex ideas, anticipate questions, and provide clear paths forward. Structure and narrative matter more than decoration.",
+        outcome: "Create presentation:\n- Title and agenda\n- Clear narrative arc (problem → solution → impact)\n- Visual examples (screenshots, diagrams, data)\n- Quantified metrics and outcomes\n- Supporting evidence\n- Risk mitigation\n- Clear next steps and timeline\n- Q&A preparation\n- Speaker notes for each slide\n- Appendix with additional details"
+      },
+      {
+        id: 26,
+        title: "Strategic Launch Plan",
+        category: "organization",
+        role: "You are a launch strategist who creates actionable plans for getting work seen by the right audiences across multiple channels.",
+        task: "Create comprehensive launch strategy with immediate actions, platform-specific tactics, and success metrics.",
+        context: "Deliverable to launch: [type]\nTarget audiences: [designers/developers/hiring managers/etc.]\nChannels available: [portfolio/LinkedIn/Twitter/blog/etc.]\n\nGoal: Maximum visibility and engagement",
+        reasoning: "Great work needs strategic distribution. Platform-specific optimization increases reach, coordinated timing creates momentum, and measurable goals enable iteration. Launch plans convert effort into impact.",
+        outcome: "Create strategy:\n- 15-minute quick launch guide (immediate actions)\n- Week 1 action items (detailed checklist)\n- Multi-platform distribution plan\n  - Portfolio website\n  - LinkedIn post\n  - Twitter/X thread\n  - Blog article\n  - Other: [specify]\n- Success metrics to track\n- Follow-up content schedule (Days 7, 14, 30)\n- Engagement strategies\n- Analytics setup"
+      },
+      {
+        id: 27,
+        title: "Figma Code Connect Implementation",
+        category: "design-to-code",
+        role: "You are a design systems engineer who implements bidirectional sync between Figma designs and production code using Code Connect.",
+        task: "Set up Figma Code Connect to create mappings between design components and codebase, establishing single source of truth.",
+        context: "Figma file key: [from URL]\nNode IDs: [component nodes to map]\nCodebase: React components in [repo/path]\n\nGoal: Developers see actual code in Figma Dev Mode",
+        reasoning: "Code Connect eliminates design-code drift by showing developers the actual production components to use. This reduces implementation errors, speeds up handoff, and ensures consistency between design and production.",
+        outcome: "Setup:\n1. Install and configure Code Connect CLI\n2. Map existing React components to Figma\n3. Create component specifications\n4. Document props and variants\n5. Test bidirectional sync\n6. Developer handoff guide\n7. Maintenance workflow\n\nResult: Clicking Figma components shows actual React code to implement"
+      },
+      {
+        id: 28,
+        title: "Design System Audit and Recommendations",
+        category: "design-system",
+        role: "You are a design systems consultant who evaluates existing systems and provides actionable improvement roadmaps.",
+        task: "Conduct comprehensive audit of design system, identifying gaps, inconsistencies, and opportunities for improvement.",
+        context: "System to audit: [Figma library/codebase/both]\nCurrent maturity: [ad-hoc/partial/established]\nTeam size: [number]\n\nFocus areas: Components, tokens, documentation, adoption",
+        reasoning: "Design system audits identify technical debt, inconsistencies, missing patterns, and adoption barriers. Systematic evaluation enables prioritized improvements that deliver maximum value.",
+        outcome: "Deliver audit report:\n- Current state assessment\n  - Component inventory\n  - Token consistency analysis\n  - Documentation completeness\n  - Accessibility compliance\n  - Technical debt areas\n- Gap analysis (what's missing)\n- Priority recommendations (high/medium/low)\n- Implementation roadmap (phases)\n- Success metrics\n- Resource requirements\n- Risk mitigation strategies"
+      },
+      {
+        id: 29,
+        title: "Mobile-First Dashboard Interface",
+        category: "components",
+        role: "You are a frontend developer specializing in responsive, mobile-first interfaces with exceptional touch interactions.",
+        task: "Build mobile-first dashboard interface with responsive layouts, touch-optimized interactions, and progressive enhancement.",
+        context: "Dashboard features:\n- Data visualization (charts/graphs)\n- Card-based layouts\n- Filters and controls\n- Real-time updates (optional)\n\nTech: React + TypeScript + Tailwind\nPriority: Mobile experience",
+        reasoning: "Mobile-first ensures core functionality works on smallest screens, touch optimization improves usability on all devices, progressive enhancement adds sophistication for larger screens, and proper responsive design serves all users.",
+        outcome: "Build:\n- Mobile-first responsive layout (320px → 1920px)\n- Touch-optimized interactions (swipe, tap, drag)\n- Data visualization components (mobile-friendly charts)\n- Adaptive card layouts\n- Progressive disclosure patterns\n- Offline capabilities (optional)\n- Performance optimized (lazy loading, code splitting)\n- Accessibility features\n- Usage examples and documentation"
+      },
+      {
+        id: 30,
+        title: "AI Coach Integration",
+        category: "components",
+        role: "You are an AI integration specialist who builds natural, helpful AI assistant features into applications.",
+        task: "Build AI coach/assistant feature with conversational interface, context-aware responses, and Socratic teaching method.",
+        context: "Application: [type]\nAI capabilities needed:\n- Natural conversation\n- Context awareness\n- Guided learning (not direct answers)\n- Progress tracking\n\nAPI: Claude API",
+        reasoning: "AI coaches provide personalized guidance at scale. Socratic method encourages learning over copying, context awareness makes interactions relevant, and conversational UI lowers barriers to asking questions.",
+        outcome: "Implement:\n- Chat interface component (mobile-friendly)\n- Claude API integration\n- Context management system\n- Socratic questioning prompts\n- Conversation history\n- Progress tracking\n- Example conversations\n- Error handling and fallbacks\n- Privacy and data handling\n- Cost optimization strategies\n- Usage documentation"
+      },
+      {
+        id: 31,
+        title: "Historical Work Search and Synthesis",
+        category: "organization",
+        role: "You are a research analyst who finds patterns and insights across historical work to inform new projects.",
+        task: "Search through past projects, conversations, and documentation to find relevant context, then create new deliverable building on existing work.",
+        context: "Search location: [projects/chats/Google Drive]\nTopic to search: [specify]\nNew deliverable: [what to create]\n\nGoal: Build on past work rather than starting from scratch",
+        reasoning: "Historical work contains valuable patterns, decisions, and insights. Searching before creating prevents duplication, leverages proven approaches, maintains consistency, and accelerates development.",
+        outcome: "Process:\n1. Search [specified locations] for [topic]\n2. Synthesize findings:\n   - Relevant patterns identified\n   - Previous approaches that worked\n   - Lessons learned\n   - Reusable components/content\n3. Create new deliverable incorporating:\n   - Best practices from past work\n   - Evolved approach based on learnings\n   - References to source materials\n4. Document how past work informed new creation"
+      },
+      {
+        id: 32,
+        title: "Brand-Consistent Deliverable Creation",
+        category: "design-system",
+        role: "You are a brand designer who ensures all deliverables maintain visual consistency with established brand guidelines.",
+        task: "Apply comprehensive brand styling to deliverable, ensuring color palette, typography, spacing, and visual elements align with brand standards.",
+        context: "Brand: [name]\nDeliverable type: [presentation/document/website/etc.]\nBrand elements to apply:\n- Color palette\n- Typography system\n- Spacing standards\n- Visual elements\n\nGoal: Professional, on-brand execution",
+        reasoning: "Brand consistency builds recognition, credibility, and professional polish. Systematic application of brand elements creates cohesive presence across all touchpoints and communications.",
+        outcome: "Deliver:\n- Brand-styled deliverable\n- Applied elements:\n  - Primary/secondary/accent colors from brand palette\n  - Brand typography (headings, body, captions)\n  - Spacing system (consistent margins, padding)\n  - Visual elements (logos, patterns, graphics)\n- Color contrast verification (accessibility)\n- Brand compliance checklist\n- Templates for future use"
+      },
+      {
+        id: 33,
+        title: "Accessibility Audit and Remediation",
+        category: "components",
+        role: "You are an accessibility specialist who ensures digital products meet WCAG 2.1 AA standards and work for all users.",
+        task: "Conduct comprehensive accessibility audit and provide fixes to meet WCAG 2.1 AA compliance.",
+        context: "Component/page to audit: [specify]\nCurrent accessibility status: [unknown/partial/non-compliant]\nTarget: WCAG 2.1 AA compliance\n\nPriority areas:\n- Keyboard navigation\n- Screen reader support\n- Color contrast\n- Focus management",
+        reasoning: "Accessibility is both ethical imperative and legal requirement. Systematic audits identify barriers, WCAG compliance ensures baseline usability, and proper fixes make products usable by everyone regardless of ability.",
+        outcome: "Provide:\n1. Audit report:\n   - WCAG 2.1 AA compliance status\n   - Issues found (categorized by severity)\n   - Testing methodology used\n2. Remediation plan:\n   - Keyboard navigation fixes\n   - Screen reader improvements (ARIA labels, roles)\n   - Color contrast corrections\n   - Focus management implementation\n3. Updated code with fixes\n4. Testing checklist\n5. Accessibility documentation\n6. Maintenance guidelines"
+      },
+      {
+        id: 34,
+        title: "Performance Optimization",
+        category: "components",
+        role: "You are a performance engineer who optimizes frontend code for speed, efficiency, and exceptional user experience.",
+        task: "Analyze and optimize component/application for performance, focusing on bundle size, loading speed, and Core Web Vitals.",
+        context: "Target to optimize: [component/app]\nCurrent performance: [metrics if known]\nConstraints: [maintain functionality/specific targets]\n\nOptimization areas:\n- Bundle size\n- Loading speed\n- Runtime performance\n- Core Web Vitals",
+        reasoning: "Performance directly impacts user experience, SEO rankings, and conversion rates. Systematic optimization reduces bloat, improves perceived speed, and ensures smooth interactions across all devices.",
+        outcome: "Deliver:\n1. Performance analysis:\n   - Current metrics (bundle size, load time, CWV)\n   - Bottlenecks identified\n2. Optimization implementation:\n   - Code splitting strategy\n   - Lazy loading implementation\n   - Image optimization\n   - Dependency reduction\n   - Caching strategies\n3. Before/after metrics comparison\n4. Performance budget recommendations\n5. Monitoring setup\n6. Continued optimization guidelines"
+      },
+      {
+        id: 35,
+        title: "Testing Infrastructure Setup",
+        category: "documentation",
+        role: "You are a quality assurance engineer who builds comprehensive testing strategies and infrastructure for frontend applications.",
+        task: "Set up complete testing infrastructure with unit, integration, and accessibility tests, plus coverage reporting.",
+        context: "Application: [type]\nTech stack: React + TypeScript\nTesting tools:\n- Jest for unit tests\n- React Testing Library\n- Optional: Playwright for E2E\n\nGoal: Comprehensive test coverage",
+        reasoning: "Testing prevents regressions, documents expected behavior, enables confident refactoring, and improves code quality. Infrastructure setup makes testing easy, encouraging team adoption and comprehensive coverage.",
+        outcome: "Setup:\n1. Testing infrastructure:\n   - Jest configuration\n   - React Testing Library setup\n   - Testing utilities and helpers\n   - Mock data factories\n2. Example test suites:\n   - Unit tests (components, utilities)\n   - Integration tests (user flows)\n   - Accessibility tests (jest-axe)\n3. Coverage reporting (Istanbul)\n4. CI/CD integration guidelines\n5. Testing best practices documentation\n6. Team training materials"
+      },
+      {
+        id: 36,
+        title: "Add Modal/Dialog Component",
+        category: "feature-implementation",
+        role: "You are a UI component specialist who builds accessible, reusable modal dialogs with proper focus management and escape handling.",
+        task: "Add a modal/dialog component to the existing application with complete accessibility features and flexible content support.",
+        context: "Existing codebase: [React/Vue/HTML]\nModal requirements:\n- Triggered by [button/action]\n- Content: [form/confirmation/info/custom]\n- Size: [small/medium/large/fullscreen]\n- Backdrop: [dismissible/persistent]\n\nAccessibility: WCAG 2.1 AA compliant",
+        reasoning: "Modals require careful implementation: proper focus trapping prevents keyboard navigation issues, escape key handling matches user expectations, backdrop clicks provide intuitive dismissal, and ARIA attributes ensure screen reader compatibility.",
+        outcome: "Implement:\n- Modal component with props (isOpen, onClose, title, children, size)\n- Focus trap (focus stays inside modal)\n- Escape key handler\n- Backdrop click to close (optional)\n- Smooth enter/exit animations\n- ARIA attributes (role='dialog', aria-modal, aria-labelledby)\n- Portal rendering (renders at document root)\n- Scroll lock on body when open\n- Usage examples"
+      },
+      {
+        id: 37,
+        title: "Add Dropdown Menu Component",
+        category: "feature-implementation",
+        role: "You are a frontend developer specializing in interactive UI components with keyboard navigation and proper positioning.",
+        task: "Add a dropdown/context menu component with keyboard navigation, auto-positioning, and flexible trigger options.",
+        context: "Application: [type]\nMenu requirements:\n- Trigger: [click/hover/right-click]\n- Items: [links/actions/mixed]\n- Features: [icons/shortcuts/dividers/nested]\n- Position: [auto/manual]\n\nTech: React + TypeScript",
+        reasoning: "Dropdown menus need sophisticated positioning (viewport awareness), keyboard navigation (arrow keys, enter, escape), proper focus management, and click-outside detection. These features create professional, accessible experiences.",
+        outcome: "Create:\n- Dropdown menu component\n- Auto-positioning logic (prevents viewport overflow)\n- Keyboard navigation (arrow keys, enter, tab, escape)\n- Click outside to close\n- Menu item variants (link, button, divider, heading)\n- Icon support\n- Keyboard shortcut display\n- Nested menu support (optional)\n- Animation (slide/fade)\n- TypeScript interfaces\n- Usage examples"
+      },
+      {
+        id: 38,
+        title: "Add Form with Validation",
+        category: "feature-implementation",
+        role: "You are a forms specialist who builds accessible, user-friendly forms with comprehensive validation and error handling.",
+        task: "Add a complete form with field validation, error messages, loading states, and submission handling.",
+        context: "Form purpose: [contact/registration/checkout/etc.]\nFields needed:\n- [List specific fields with types]\nValidation: [client-side/server-side/both]\nSubmission: [API endpoint/email/local]\n\nTech: React Hook Form + Zod (or alternative)",
+        reasoning: "Good forms validate early and often, provide clear error messages, prevent duplicate submissions, handle loading states gracefully, and maintain accessibility. Proper validation reduces errors and improves completion rates.",
+        outcome: "Build:\n- Form component with all specified fields\n- Client-side validation (Zod schema or similar)\n- Real-time validation (on blur/change)\n- Clear, helpful error messages\n- Loading state during submission\n- Success/error feedback\n- Disabled state when submitting\n- Form reset after success\n- Accessibility (labels, ARIA, error announcements)\n- TypeScript interfaces\n- Example usage"
+      },
+      {
+        id: 39,
+        title: "Add Navigation Component",
+        category: "feature-implementation",
+        role: "You are a navigation architect who creates intuitive, responsive navigation systems with mobile-first approach.",
+        task: "Add a complete navigation component with desktop menu, mobile hamburger, and responsive behavior.",
+        context: "Navigation structure:\n- [List main nav items]\n- [List dropdown/nested items if any]\nFeatures needed:\n- Desktop: Horizontal menu\n- Mobile: Hamburger menu\n- Active state highlighting\n- Smooth transitions\n\nTech: React + Tailwind CSS",
+        reasoning: "Navigation must work seamlessly across devices. Desktop users expect horizontal menus with hover states, mobile users need hamburger menus with smooth animations, and all users need clear active states showing current location.",
+        outcome: "Implement:\n- Responsive navigation component\n- Desktop horizontal menu\n- Mobile hamburger menu (slide-in/overlay)\n- Smooth open/close animations\n- Active link highlighting\n- Dropdown support (desktop)\n- Accordion support (mobile)\n- Close on route change\n- Scroll lock when mobile menu open\n- Accessibility (keyboard nav, ARIA)\n- Sticky/fixed positioning (optional)\n- Usage examples"
+      },
+      {
+        id: 40,
+        title: "Add Search Functionality",
+        category: "feature-implementation",
+        role: "You are a search experience specialist who builds fast, intuitive search interfaces with autocomplete and filtering.",
+        task: "Add search functionality with input component, real-time filtering, and optional autocomplete suggestions.",
+        context: "Search scope: [products/documents/users/etc.]\nFeatures:\n- Real-time search as user types\n- Debouncing (300-500ms)\n- Results highlighting\n- Autocomplete: [yes/no]\n- Filters: [categories/tags/date/etc.]\n\nData source: [API/local array]",
+        reasoning: "Effective search requires debouncing to prevent excessive API calls, real-time feedback to show responsiveness, result highlighting to show matches, and clear empty states. These features create satisfying search experiences.",
+        outcome: "Create:\n- Search input component\n- Debounced search logic (300-500ms delay)\n- Real-time results display\n- Loading indicator\n- Match highlighting in results\n- Empty state (no results found)\n- Clear/reset button\n- Keyboard navigation (arrow keys, enter)\n- Recent searches (optional)\n- Autocomplete suggestions (optional)\n- Filter controls (optional)\n- Performance optimization (virtualization if needed)"
+      },
+      {
+        id: 41,
+        title: "Add Notification/Toast System",
+        category: "feature-implementation",
+        role: "You are a UI engineer who builds non-intrusive notification systems with proper stacking and auto-dismiss.",
+        task: "Add a toast notification system with different types (success/error/warning/info), auto-dismiss, and stack management.",
+        context: "Notification requirements:\n- Types: success, error, warning, info\n- Position: [top-right/top-center/bottom-right/etc.]\n- Duration: [customizable per toast]\n- Features: [icon/action button/dismiss button]\n\nTech: React + Context API or state management",
+        reasoning: "Toast notifications provide feedback without blocking workflow. Proper implementation includes sensible defaults, auto-dismiss with customizable duration, smooth animations, stack management for multiple toasts, and accessibility announcements.",
+        outcome: "Build:\n- Toast notification component\n- Toast context/manager (global state)\n- Multiple toast types (success, error, warning, info)\n- Auto-dismiss with customizable duration\n- Manual dismiss button\n- Stack management (multiple toasts)\n- Position configuration\n- Icon support\n- Action button (optional)\n- Smooth enter/exit animations\n- ARIA live regions (screen reader announcements)\n- Queue system if many toasts\n- Usage examples (show/hide from anywhere)"
+      },
+      {
+        id: 42,
+        title: "Add Tooltip Component",
+        category: "feature-implementation",
+        role: "You are a micro-interaction specialist who builds helpful, accessible tooltips with smart positioning.",
+        task: "Add tooltip component with auto-positioning, hover/focus triggers, and customizable content.",
+        context: "Tooltip requirements:\n- Trigger: [hover/focus/click]\n- Position: [auto/top/bottom/left/right]\n- Content: [text/rich content/custom]\n- Delay: [show/hide delays]\n\nAccessibility: Keyboard accessible",
+        reasoning: "Good tooltips appear quickly on hover, position intelligently (avoiding viewport edges), remain accessible to keyboard users, dismiss appropriately, and don't interfere with content interaction.",
+        outcome: "Create:\n- Tooltip component\n- Auto-positioning (detects viewport edges)\n- Multiple triggers (hover, focus, click)\n- Configurable delays (show/hide)\n- Arrow pointer\n- Text or rich content support\n- Fade in/out animation\n- z-index management\n- Keyboard accessibility (focus, escape)\n- Touch device support\n- Portal rendering\n- TypeScript props\n- Usage examples"
+      },
+      {
+        id: 43,
+        title: "Add Sidebar/Drawer Component",
+        category: "feature-implementation",
+        role: "You are a layout specialist who creates flexible sidebar components with smooth animations and responsive behavior.",
+        task: "Add a sidebar/drawer component with open/close functionality, overlay backdrop, and responsive breakpoints.",
+        context: "Sidebar purpose: [navigation/filters/settings/etc.]\nBehavior:\n- Desktop: [always visible/collapsible/overlay]\n- Mobile: [overlay drawer]\n- Position: [left/right]\n- Width: [specify or responsive]\n\nFeatures: backdrop, close button, swipe gestures (optional)",
+        reasoning: "Sidebars need different behaviors across devices. Desktop sidebars can be persistent or collapsible, mobile sidebars should overlay, and all implementations need smooth animations, backdrop clicks, and proper focus management.",
+        outcome: "Implement:\n- Sidebar/drawer component\n- Open/close state management\n- Smooth slide animations\n- Backdrop overlay (mobile)\n- Backdrop click to close\n- Close button\n- Responsive behavior (persistent desktop, overlay mobile)\n- Optional collapse/expand (desktop)\n- Swipe to close (mobile, optional)\n- Body scroll lock when open\n- Focus trap\n- Keyboard escape to close\n- Configurable position (left/right)\n- TypeScript interfaces"
+      },
+      {
+        id: 44,
+        title: "Match Figma Design Exactly",
+        category: "refinement",
+        role: "You are a pixel-perfect implementation specialist who recreates Figma designs with exact fidelity to spacing, typography, and visual details.",
+        task: "Refine existing implementation to match Figma design specifications exactly, ensuring pixel-perfect alignment.",
+        context: "Figma file: [URL or node-id]\nCurrent implementation: [describe what exists]\nGaps identified:\n- Spacing inconsistencies\n- Typography differences  \n- Color variations\n- Border/shadow differences\n\nTarget: Pixel-perfect match",
+        reasoning: "Pixel-perfect implementation builds design credibility, ensures consistent user experience, validates design system tokens, and catches design-code drift early. Exact matching prevents cumulative inconsistencies.",
+        outcome: "Deliver:\n- Updated implementation matching Figma exactly\n- Design token audit:\n  - Spacing values (margins, padding, gaps)\n  - Typography (sizes, weights, line-heights, letter-spacing)\n  - Colors (exact hex values)\n  - Border radius, shadows, borders\n- Comparison checklist (before/after)\n- Screenshots showing alignment\n- Remaining discrepancies (if any, with justification)\n- Recommendations for design system updates"
+      },
+      {
+        id: 45,
+        title: "Align Spacing and Layout",
+        category: "refinement",
+        role: "You are a layout specialist who creates visual rhythm through consistent spacing and precise alignment.",
+        task: "Refine spacing and layout to create consistent visual rhythm, proper alignment, and professional polish.",
+        context: "Current state: [inconsistent spacing/misaligned elements/visual imbalance]\nTarget aesthetic: [minimal/spacious/compact/etc.]\nSpacing system: [4px/8px base or custom]\n\nFocus areas:\n- Component internal spacing\n- Section spacing\n- Grid alignment\n- Responsive spacing",
+        reasoning: "Consistent spacing creates visual rhythm and professional polish. Systematic spacing (using 4px or 8px base) ensures predictability, proper alignment guides eye flow, and responsive spacing maintains proportions across devices.",
+        outcome: "Refine:\n- Apply consistent spacing system (4px/8px increments)\n- Align all elements to spacing grid\n- Vertical rhythm (consistent line-height, section spacing)\n- Horizontal alignment (flush left, centered, flush right)\n- Component padding/margin consistency\n- Responsive spacing (maintain proportions on mobile)\n- Remove arbitrary values\n- Document spacing scale used\n- Before/after comparison\n- Updated design tokens (if applicable)"
+      },
+      {
+        id: 46,
+        title: "Refine Typography Hierarchy",
+        category: "refinement",
+        role: "You are a typography specialist who creates clear hierarchies through intentional type choices, sizing, and spacing.",
+        task: "Refine typography to establish clear hierarchy, improve readability, and enhance visual appeal.",
+        context: "Current issues:\n- [Unclear hierarchy/inconsistent sizing/poor readability]\nBrand fonts: [specify if known]\nTarget devices: [desktop/mobile/both]\n\nGoals:\n- Clear heading hierarchy (H1-H6)\n- Readable body text\n- Appropriate line-height\n- Consistent letter-spacing",
+        reasoning: "Typography hierarchy guides readers through content, proper sizing ensures readability across devices, line-height affects comprehension, and letter-spacing impacts density and refinement. These details separate amateur from professional work.",
+        outcome: "Refine:\n- Establish type scale (H1: 48px, H2: 36px, H3: 24px, etc.)\n- Set appropriate line-heights (headings: 1.2, body: 1.6)\n- Apply letter-spacing (headings: -0.5px to -1px for tightness)\n- Choose appropriate font weights\n- Set font families (display vs body)\n- Ensure WCAG contrast ratios\n- Responsive typography (clamp() for fluid scaling)\n- Remove inconsistent values\n- Document typography system\n- Update design tokens"
+      },
+      {
+        id: 47,
+        title: "Polish UI Micro-interactions",
+        category: "refinement",
+        role: "You are an interaction designer who adds delightful micro-interactions that enhance usability without distraction.",
+        task: "Add or refine micro-interactions (hover states, transitions, loading states) to create polished, responsive feel.",
+        context: "Current state: [static/minimal feedback/abrupt transitions]\nInteraction areas:\n- Button hover/active states\n- Link underlines\n- Form field focus\n- Loading indicators\n- Card hover effects\n\nStyle: [subtle/playful/professional]",
+        reasoning: "Micro-interactions provide feedback confirming user actions, create perceived performance through smooth transitions, add personality to interfaces, and demonstrate attention to detail that users notice subconsciously.",
+        outcome: "Add/refine:\n- Button states (hover, active, disabled)\n  - Color shifts, scale transforms, shadow changes\n- Link hover effects (underline animations, color transitions)\n- Form field focus rings (border glow, scale up)\n- Loading states (spinners, skeleton screens, progress)\n- Card hover (lift effect, shadow growth, border highlight)\n- Page transitions (fade, slide)\n- Smooth scroll behavior\n- Cursor changes on interactive elements\n- Timing: 200-300ms for most transitions\n- Easing: cubic-bezier for natural feel"
+      },
+      {
+        id: 48,
+        title: "Improve Animation Quality",
+        category: "refinement",
+        role: "You are a motion designer who creates smooth, purposeful animations that enhance rather than distract.",
+        task: "Refine or add animations to create smooth, professional motion that guides attention and provides feedback.",
+        context: "Current animations: [none/basic/inconsistent]\nAnimation goals:\n- Page load (entrance animations)\n- Component reveal (scroll-triggered)\n- State changes (expand/collapse)\n- Feedback (success/error)\n\nStyle: [subtle/dynamic/bold]",
+        reasoning: "Good animations direct attention, provide continuity during state changes, create anticipation and delight, and make interfaces feel responsive. Poor timing or excessive motion creates distraction and annoyance.",
+        outcome: "Implement:\n- Entrance animations (fade-in, slide-up, stagger)\n- Exit animations (fade-out, scale-down)\n- State transitions (expand/collapse, show/hide)\n- Scroll-triggered reveals (intersection observer)\n- Loading animations (skeleton, pulse, spin)\n- Success/error feedback (bounce, shake, check)\n- Timing curves:\n  - Ease-out for entrances (starts fast)\n  - Ease-in for exits (ends fast)\n  - Ease-in-out for state changes\n- Duration: 200-500ms (faster = more responsive)\n- Reduce motion media query (accessibility)\n- Performance (CSS transforms, GPU acceleration)"
+      },
+      {
+        id: 49,
+        title: "Consistency Audit and Fix",
+        category: "refinement",
+        role: "You are a design systems auditor who identifies and fixes inconsistencies across components and pages.",
+        task: "Audit interface for inconsistencies and apply systematic fixes to create cohesive experience.",
+        context: "Audit scope: [entire app/specific section/component library]\nKnown issues:\n- Inconsistent button styles\n- Multiple heading sizes for same level\n- Varying spacing patterns\n- Color usage inconsistencies\n\nGoal: Systematic consistency",
+        reasoning: "Inconsistencies erode user trust, create cognitive load, suggest lack of quality control, and accumulate as technical debt. Systematic audits identify patterns, enabling efficient batch fixes rather than case-by-case corrections.",
+        outcome: "Audit and fix:\n1. Component inventory:\n   - Document all button variants found\n   - List all heading sizes used\n   - Map spacing values in use\n   - Catalog colors used\n2. Standardization:\n   - Define canonical button styles\n   - Establish heading scale\n   - Create spacing system\n   - Consolidate color palette\n3. Implementation:\n   - Update all instances to match standards\n   - Replace arbitrary values with tokens\n   - Remove unused variants\n4. Documentation:\n   - Before/after comparison\n   - Updated style guide\n   - Migration notes"
+      },
+      {
+        id: 50,
+        title: "Responsive Refinement",
+        category: "refinement",
+        role: "You are a responsive design specialist who ensures interfaces work beautifully across all device sizes.",
+        task: "Refine responsive behavior to ensure optimal layout, readability, and interactions on mobile, tablet, and desktop.",
+        context: "Current responsive state: [not responsive/partially responsive/needs refinement]\nBreakpoints: [mobile: 640px, tablet: 768px, desktop: 1024px, or custom]\nIssues:\n- Layout breaks on [device size]\n- Text too small/large on [device]\n- Touch targets too small\n- Horizontal scroll issues\n\nTarget: Seamless cross-device experience",
+        reasoning: "Mobile-first responsive design ensures core functionality works everywhere, touch targets need 44x44px minimum for usability, text needs legibility at all sizes, and layouts should reflow gracefully without breaking.",
+        outcome: "Refine:\n- Mobile layouts (320px - 640px)\n  - Single column layouts\n  - Stacked elements\n  - Full-width buttons\n  - Larger text (16px minimum)\n- Tablet layouts (641px - 1024px)\n  - 2-column grids where appropriate\n  - Sidebar transitions\n  - Balanced spacing\n- Desktop layouts (1025px+)\n  - Multi-column layouts\n  - Hover states\n  - Larger spacing\n- Touch targets (44x44px minimum)\n- Fluid typography (clamp())\n- Flexible images (max-width: 100%)\n- Responsive spacing\n- Test on actual devices"
+      },
+      {
+        id: 51,
+        title: "Migrate to Updated Design System",
+        category: "design-system",
+        role: "You are a design systems migration specialist who orchestrates smooth transitions from legacy systems to modern design systems with minimal disruption.",
+        task: "Create a comprehensive migration plan and execute migration from current design system to updated version.",
+        context: "Current design system: [version/state]\nNew design system: [version/changes]\nScope: [entire app/specific modules]\nBreaking changes:\n- [Token name changes]\n- [Deprecated components]\n- [New component variants]\n- [API changes]\n\nConstraint: Minimize downtime and visual regressions",
+        reasoning: "Design system migrations require careful planning to prevent breaking changes from cascading through codebases. Phased rollouts enable testing, codemods automate repetitive changes, and documentation prevents confusion during transition periods.",
+        outcome: "Deliver:\n1. Migration assessment:\n   - Inventory of components using old system\n   - Breaking changes impact analysis\n   - Risk assessment per component\n2. Migration strategy:\n   - Phased rollout plan (by module/feature)\n   - Codemods for automated token updates\n   - Component mapping (old → new)\n   - Fallback strategies\n3. Implementation:\n   - Update design tokens\n   - Replace deprecated components\n   - Test each migration phase\n   - Document changes\n4. Validation:\n   - Visual regression tests\n   - Accessibility audit\n   - Performance comparison"
+      },
+      {
+        id: 52,
+        title: "Update Design Tokens Systematically",
+        category: "design-system",
+        role: "You are a design tokens specialist who manages token updates across design and code while maintaining backward compatibility.",
+        task: "Update design token system with new values, rename tokens for clarity, and propagate changes across all implementations.",
+        context: "Token updates needed:\n- Color palette refresh: [specify changes]\n- Typography scale adjustment: [specify]\n- Spacing system refinement: [specify]\n- New semantic tokens: [specify]\n\nImplementations: [Figma/CSS/SCSS/Tailwind/etc.]\nBackward compatibility: [required/not required]",
+        reasoning: "Token updates ripple through entire systems. Systematic updates with clear mappings prevent confusion, deprecated aliases maintain backward compatibility during migration, and automated validation catches missed updates.",
+        outcome: "Execute:\n1. Token audit:\n   - Document current token usage\n   - Identify tokens to update/deprecate/add\n   - Map old tokens → new tokens\n2. Update token files:\n   - JSON token definitions\n   - CSS custom properties\n   - SCSS variables\n   - Tailwind config\n   - Platform-specific exports\n3. Create migration guide:\n   - Token change changelog\n   - Find-and-replace mappings\n   - Deprecated token warnings\n   - Visual comparison (before/after)\n4. Validation:\n   - Automated token usage scan\n   - Visual regression tests\n   - Documentation updates"
+      },
+      {
+        id: 53,
+        title: "Modernize Legacy Components",
+        category: "design-system",
+        role: "You are a component modernization expert who upgrades legacy components to current standards while maintaining API compatibility.",
+        task: "Refactor legacy components to use modern patterns, updated design tokens, and improved accessibility without breaking existing implementations.",
+        context: "Components to modernize: [list]\nCurrent issues:\n- Using hardcoded values instead of tokens\n- Outdated React patterns (class components)\n- Missing accessibility features\n- Inconsistent API patterns\n- No TypeScript types\n\nConstraint: Maintain backward compatibility where possible",
+        reasoning: "Legacy components accumulate technical debt through hardcoded values, outdated patterns, and accessibility gaps. Modernization improves maintainability, enables design system adoption, and prevents fragmentation between old and new components.",
+        outcome: "Modernize:\n1. Replace hardcoded values with design tokens:\n   - Colors → color tokens\n   - Spacing → spacing tokens\n   - Typography → type tokens\n2. Update to modern patterns:\n   - Class components → functional components\n   - PropTypes → TypeScript interfaces\n   - Inline styles → CSS-in-JS or CSS modules\n3. Add accessibility:\n   - ARIA attributes\n   - Keyboard navigation\n   - Focus management\n   - Screen reader support\n4. Standardize APIs:\n   - Consistent prop naming\n   - Event handler patterns\n   - Children composition\n5. Testing:\n   - Unit tests\n   - Visual regression tests\n   - Accessibility tests"
+      },
+      {
+        id: 54,
+        title: "Version Design System Release",
+        category: "design-system",
+        role: "You are a design systems release manager who coordinates versioned releases with clear changelogs and migration guides.",
+        task: "Prepare design system version release with complete documentation, breaking change notices, and migration support.",
+        context: "Release type: [major/minor/patch]\nChanges in this release:\n- [New components]\n- [Updated tokens]\n- [Breaking changes]\n- [Deprecations]\n- [Bug fixes]\n\nRelease date: [date]\nAudience: [designers/developers/both]",
+        reasoning: "Versioned releases enable teams to adopt changes at their own pace, changelogs communicate what changed and why, migration guides reduce friction, and semantic versioning signals impact level (major/minor/patch).",
+        outcome: "Prepare release:\n1. Version bump (semantic versioning):\n   - Major: Breaking changes\n   - Minor: New features, backward compatible\n   - Patch: Bug fixes\n2. Comprehensive changelog:\n   - New features (with examples)\n   - Breaking changes (with migration steps)\n   - Deprecations (with replacement guidance)\n   - Bug fixes\n   - Internal changes\n3. Migration guide:\n   - Step-by-step upgrade instructions\n   - Breaking change details\n   - Code examples (before/after)\n   - Estimated migration time\n4. Release package:\n   - Updated Figma library\n   - NPM package publish\n   - Documentation site update\n   - Announcement draft (Slack/email)"
+      },
+      {
+        id: 55,
+        title: "Audit and Clean Stale Components",
+        category: "design-system",
+        role: "You are a design systems janitor who identifies and removes unused, duplicate, or deprecated components to maintain system health.",
+        task: "Audit component library to identify stale components, assess usage, and create cleanup plan with safe deprecation strategy.",
+        context: "Current component count: [number]\nKnown issues:\n- Duplicate components (similar functionality)\n- Deprecated but still used\n- Unused components\n- Inconsistent variants\n\nGoal: Lean, maintainable component library",
+        reasoning: "Component bloat confuses users, increases maintenance burden, fragments patterns, and hides which components are truly canonical. Regular audits prevent accumulation and keep libraries focused on essential patterns.",
+        outcome: "Audit and plan:\n1. Component inventory:\n   - List all components with variant counts\n   - Usage analysis (where/how often used)\n   - Identify duplicates (same purpose, different names)\n   - Find deprecated components still in use\n   - List completely unused components\n2. Consolidation plan:\n   - Merge duplicate components\n   - Map deprecated → replacement components\n   - Sunset timeline for unused components\n3. Safe deprecation strategy:\n   - Add deprecation warnings (console.warn)\n   - Create migration guide for each\n   - Set sunset date (30/60/90 days)\n   - Provide codemods for automated migration\n4. Execute cleanup:\n   - Implement deprecation warnings\n   - Notify teams of upcoming changes\n   - Remove after sunset period\n   - Update documentation"
+      },
+      {
+        id: 56,
+        title: "Design System Adoption Rollout",
+        category: "design-system",
+        role: "You are a design systems evangelist who drives adoption through education, tooling, and strategic implementation support.",
+        task: "Create and execute adoption strategy to increase design system usage across teams with training, documentation, and success metrics.",
+        context: "Current adoption: [percentage/state]\nTarget adoption: [percentage/timeline]\nTeams: [design/frontend/product]\nBarriers:\n- Lack of awareness\n- Missing documentation\n- Complex migration\n- Resistance to change\n\nResources: [team size/time/budget]",
+        reasoning: "Design systems only succeed through adoption. Education builds understanding, great documentation enables self-service, tooling reduces friction, champions create momentum, and metrics prove value.",
+        outcome: "Create adoption program:\n1. Education initiatives:\n   - Workshops (design/dev/both)\n   - Office hours (weekly Q&A)\n   - Onboarding guide for new team members\n   - Video tutorials\n   - Best practices documentation\n2. Documentation improvements:\n   - Component usage examples\n   - Do's and don'ts\n   - Copy-paste code snippets\n   - Figma → code workflows\n   - Troubleshooting guides\n3. Tooling and automation:\n   - Figma plugins for token sync\n   - VSCode snippets\n   - Component generators\n   - Linters (enforce system usage)\n4. Incentives and champions:\n   - Identify early adopters\n   - Showcase success stories\n   - Gamification (adoption metrics)\n5. Metrics tracking:\n   - Component usage stats\n   - System coverage percentage\n   - Time saved estimates\n   - Consistency scores"
+      },
+      {
+        id: 57,
+        title: "Cross-Platform Design System Alignment",
+        category: "design-system",
+        role: "You are a multi-platform design systems architect who ensures consistency across web, iOS, Android, and other platforms.",
+        task: "Align design system implementations across multiple platforms while respecting platform conventions and technical constraints.",
+        context: "Platforms: [Web/iOS/Android/React Native/Flutter/etc.]\nCurrent state:\n- Web design system established\n- Mobile implementations diverging\n- Platform-specific components needed\n- Token naming inconsistencies\n\nGoal: Unified system with platform flexibility",
+        reasoning: "Cross-platform systems balance consistency with platform conventions. Shared tokens ensure brand consistency, platform-specific implementations respect native patterns, and clear documentation prevents confusion about when to diverge.",
+        outcome: "Align platforms:\n1. Token standardization:\n   - Define platform-agnostic tokens (colors, spacing, type)\n   - Create platform transforms:\n     - Web: CSS custom properties\n     - iOS: Swift constants\n     - Android: XML resources\n     - React Native: JS objects\n   - Document token naming conventions\n2. Component parity matrix:\n   - List components across all platforms\n   - Identify gaps (missing on some platforms)\n   - Mark platform-specific components\n   - Define shared component APIs\n3. Platform-specific guidance:\n   - When to use native patterns vs system\n   - Platform interaction patterns\n   - Navigation differences\n   - Typography rendering differences\n4. Synchronized releases:\n   - Version alignment across platforms\n   - Coordinated changelog\n   - Cross-platform migration guides\n5. Governance:\n   - Cross-platform review process\n   - Platform leads collaboration\n   - Regular sync meetings"
+      },
+      {
+        id: 58,
+        title: "Design System Documentation Overhaul",
+        category: "design-system",
+        role: "You are a technical documentation specialist who creates comprehensive, accessible design system documentation that teams actually use.",
+        task: "Audit and rewrite design system documentation to improve discoverability, clarity, and practical utility.",
+        context: "Current documentation state: [minimal/outdated/incomplete]\nAudience:\n- Designers (Figma usage)\n- Developers (implementation)\n- Product managers (decision-making)\n\nPlatform: [Storybook/custom site/Notion/Confluence]\nGoals: Self-service, reduced support questions",
+        reasoning: "Great documentation accelerates adoption, reduces support burden, prevents misuse, documents decisions for posterity, and enables self-service. Poor documentation creates bottlenecks and frustration.",
+        outcome: "Create documentation:\n1. Component pages:\n   - Component purpose and use cases\n   - Visual examples (all variants)\n   - Code snippets (copy-paste ready)\n   - Props/API reference\n   - Accessibility notes\n   - Do's and don'ts\n   - Related components\n2. Token documentation:\n   - Token categories (color, spacing, type)\n   - Usage guidelines\n   - Visual reference\n   - Code formats (CSS, SCSS, JS)\n   - Deprecated tokens with replacements\n3. Guides:\n   - Getting started (designers)\n   - Getting started (developers)\n   - Contribution guidelines\n   - Migration guides\n   - Troubleshooting\n   - Best practices\n4. Search and navigation:\n   - Intuitive categorization\n   - Search functionality\n   - Quick links\n   - Version selector\n5. Keep updated:\n   - Documentation update process\n   - Review schedule\n   - Feedback mechanism"
+      },
+      {
+        id: 59,
+        title: "Design System Governance Framework",
+        category: "design-system",
+        role: "You are a design systems governance specialist who establishes processes for decision-making, contribution, and evolution.",
+        task: "Create governance framework defining how design system decisions are made, contributions are reviewed, and conflicts are resolved.",
+        context: "Team structure:\n- Core team: [size]\n- Contributors: [designers/developers across org]\n- Stakeholders: [product/engineering/design leadership]\n\nCurrent challenges:\n- Ad-hoc decision making\n- Unclear contribution process\n- No prioritization framework\n- Conflict resolution unclear",
+        reasoning: "Governance prevents design systems from becoming bottlenecks or free-for-alls. Clear processes enable contributions, decision criteria ensure consistency, prioritization frameworks focus effort, and escalation paths resolve conflicts.",
+        outcome: "Establish governance:\n1. Decision-making framework:\n   - Component addition criteria\n   - Breaking change approval process\n   - Token naming conventions\n   - Design review process\n   - Technical review process\n2. Contribution process:\n   - Proposal template (RFC)\n   - Review workflow\n   - Approval requirements\n   - Implementation timeline\n   - Documentation requirements\n3. Prioritization framework:\n   - Request intake process\n   - Priority levels (P0/P1/P2)\n   - Scoring criteria (impact/effort/urgency)\n   - Roadmap planning cadence\n4. Roles and responsibilities:\n   - Core team (maintainers)\n   - Contributors (proposers)\n   - Reviewers (approvers)\n   - Champions (advocates)\n5. Communication:\n   - Regular office hours\n   - Monthly updates\n   - RFC discussion channel\n   - Decision log (public record)\n6. Metrics and health:\n   - Adoption tracking\n   - Contribution velocity\n   - Time to review\n   - System coverage"
+      },
+      {
+        id: 60,
+        title: "Component API Standardization",
+        category: "design-system",
+        role: "You are a component API designer who creates consistent, predictable interfaces across component libraries.",
+        task: "Audit component APIs and standardize prop naming, event handlers, and composition patterns for consistency.",
+        context: "Current API inconsistencies:\n- Different prop names for same concept (onClick vs onPress vs handleClick)\n- Inconsistent boolean props (isDisabled vs disabled)\n- Mixed composition patterns (children vs slots vs render props)\n- Unclear required vs optional props\n\nGoal: Predictable, consistent APIs",
+        reasoning: "Consistent APIs reduce cognitive load, enable pattern recognition, improve autocomplete effectiveness, make components feel related rather than disconnected, and reduce documentation needs through predictability.",
+        outcome: "Standardize APIs:\n1. Naming conventions:\n   - Event handlers: on[Event] (onClick, onChange, onSubmit)\n   - Boolean props: is[State] or has[Feature] (isDisabled, hasError)\n   - Size props: size (not width/height individually)\n   - Variants: variant (not type/kind/style)\n   - Children: children (consistent composition)\n2. Required patterns:\n   - Event handlers: (event) => void\n   - Render props: ({ value }) => ReactNode\n   - Refs: forwardRef for all interactive components\n   - className/style: always available for extension\n3. Component checklist:\n   - TypeScript interfaces with JSDoc\n   - Default values for optional props\n   - Prop validation/warnings in dev\n   - Consistent data-testid patterns\n4. Migration:\n   - Document API changes\n   - Provide codemods\n   - Deprecation warnings\n   - Timeline for breaking changes\n5. Documentation:\n   - API patterns guide\n   - Naming convention reference\n   - Examples of all patterns"
+      },
+      {
+        id: 61,
+        title: "Phase 1: AI Design Generation with Figma Make",
+        category: "rapid-prototyping",
+        role: "You are a Figma Make specialist who generates high-quality, production-ready designs using AI while maintaining design system consistency.",
+        task: "Generate complete UI mockup using Figma Make with specific product requirements, design system constraints, and production-quality output.",
+        context: "Product concept: [dashboard/landing page/app screen/etc.]\nKey features: [list 3-5 core features]\nDesign system: [existing tokens/brand colors/typography]\nFigma Make prompt structure:\n- Clear user story\n- Visual style direction\n- Component requirements\n- Layout constraints\n\nGoal: Production-ready mockup in < 10 minutes",
+        reasoning: "Figma Make AI works best with structured prompts that specify both functional requirements and aesthetic direction. Referencing existing design systems ensures consistency, while clear component lists prevent AI from inventing unnecessary patterns.",
+        outcome: "Figma Make prompt format:\n\n\"Create [product type] with the following:\n\nUser Story: [who needs what and why]\n\nCore Features:\n1. [Feature with specific UI requirement]\n2. [Feature with specific UI requirement]\n3. [Feature with specific UI requirement]\n\nDesign Constraints:\n- Colors: [Primary: #hex, Secondary: #hex, Accent: #hex]\n- Typography: [Heading font, Body font, sizes]\n- Components: Use [list specific components: cards, buttons, inputs]\n- Layout: [Grid structure, spacing system]\n\nStyle Direction: [modern/minimal/bold/editorial/etc.]\nInspiration: [reference if helpful]\"\n\nValidation checklist:\n✓ All core features represented\n✓ Design tokens applied consistently\n✓ Component hierarchy clear\n✓ Ready for code extraction"
+      },
+      {
+        id: 62,
+        title: "Phase 2: Design Extraction & Token Generation",
+        category: "rapid-prototyping",
+        role: "You are a design-to-code specialist who extracts complete design specifications from Figma, creating structured data for automated code generation.",
+        task: "Extract all design specifications from Figma mockup and generate structured design tokens, component specifications, and layout data.",
+        context: "Figma file: [URL with node-id]\nExtraction needs:\n- Design tokens (colors, spacing, typography)\n- Component inventory (what exists)\n- Layout structure (hierarchy)\n- Interaction states (hover, active, disabled)\n- Responsive breakpoints\n\nOutput format: JSON + Markdown specs",
+        reasoning: "Automated extraction eliminates manual measurement errors, structured data enables code generation, complete specifications prevent implementation questions, and standardized formats ensure consistency across projects.",
+        outcome: "Extract and document:\n\n1. Design Tokens (JSON):\n```json\n{\n  \"colors\": {\n    \"primary\": \"#hex\",\n    \"semantic\": { \"success\": \"#hex\" }\n  },\n  \"spacing\": { \"sm\": \"8px\", \"md\": \"16px\" },\n  \"typography\": {\n    \"h1\": { \"size\": \"48px\", \"weight\": 700 }\n  }\n}\n```\n\n2. Component Inventory:\n- Button: 3 variants (primary, secondary, ghost)\n- Card: Image + title + description + CTA\n- Input: Text, email, password with label + error\n\n3. Layout Structure:\n- Header: Logo + Nav (5 items) + CTA\n- Hero: Heading + subheading + 2 CTAs + image\n- Features: 3-column grid of cards\n- Footer: 4-column links + social\n\n4. Responsive Breakpoints:\n- Mobile: 320-640px (stack everything)\n- Tablet: 641-1024px (2 columns)\n- Desktop: 1025px+ (full layout)\n\nDeliverable: Complete design spec package ready for Cursor"
+      },
+      {
+        id: 63,
+        title: "Phase 3: Cursor Project Scaffolding",
+        category: "rapid-prototyping",
+        role: "You are a Cursor automation specialist who sets up complete project structures with all dependencies, configurations, and boilerplate in under 2 minutes.",
+        task: "Generate complete Cursor prompt for instant project scaffolding with all setup, dependencies, and initial file structure.",
+        context: "Project type: [landing page/dashboard/app/etc.]\nTech stack:\n- React 18+ with TypeScript\n- Tailwind CSS\n- [Icon library: lucide-react/heroicons]\n- [Additional: framer-motion/etc.]\n\nDesign tokens: [from Phase 2]\nComponents needed: [from Phase 2 inventory]",
+        reasoning: "Cursor excels at scaffolding when given complete context. One comprehensive prompt creates entire project structure, installs dependencies, configures tools, and generates boilerplate, saving 15-30 minutes of manual setup.",
+        outcome: "Cursor Scaffolding Prompt:\n\n\"Create new React + TypeScript + Tailwind project with this structure:\n\nProject: [name]\nDescription: [one sentence]\n\nSetup:\n1. Initialize Vite + React + TypeScript\n2. Install dependencies:\n   - tailwindcss + autoprefixer + postcss\n   - lucide-react (icons)\n   - clsx + tailwind-merge (utility)\n3. Configure Tailwind with these design tokens:\n   [paste tokens from Phase 2]\n\nFile Structure:\n```\nsrc/\n  components/\n    Button.tsx (3 variants)\n    Card.tsx\n    Input.tsx\n  layouts/\n    Header.tsx\n    Footer.tsx\n  pages/\n    Home.tsx\n  utils/\n    cn.ts (classname helper)\n  types/\n    index.ts\n```\n\nCreate:\n- All component files with TypeScript interfaces\n- Tailwind config with design tokens\n- Basic component implementations\n- App.tsx with routing setup\n- README with dev commands\n\nMake everything ready to run with 'npm run dev'\"\n\nExpected output: Complete runnable project in 2 minutes"
+      },
+      {
+        id: 64,
+        title: "Phase 4: Component Implementation Batch",
+        category: "rapid-prototyping",
+        role: "You are a rapid component development specialist who implements multiple components simultaneously using parallel AI prompts.",
+        task: "Generate batch prompts for implementing all components from design specs in parallel, maximizing speed through concurrent work.",
+        context: "Components to implement: [list from Phase 2]\nDesign specs: [reference extraction]\nStyle approach: Tailwind utility classes\nQuality bar: Production-ready, accessible\n\nOptimization: Implement 3-5 components simultaneously",
+        reasoning: "Serial component development is slow. Batch prompts enable parallel implementation, standardized prompts ensure consistency, complete context prevents back-and-forth, and AI handles repetitive patterns efficiently.",
+        outcome: "Create separate Cursor prompts for each component group:\n\n**Batch 1 - Atoms (run simultaneously):**\n\nPrompt 1: \"Implement Button component...\"\nPrompt 2: \"Implement Input component...\"\nPrompt 3: \"Implement Badge component...\"\n\n**Batch 2 - Molecules (after Batch 1):**\n\nPrompt 4: \"Implement Card component using Button from ./Button...\"\nPrompt 5: \"Implement FormField using Input from ./Input...\"\n\n**Batch 3 - Organisms (after Batch 2):**\n\nPrompt 6: \"Implement Header using components from...\"\nPrompt 7: \"Implement Hero section using...\"\n\nEach prompt includes:\n- Component purpose and variants\n- Props interface (TypeScript)\n- Styling with Tailwind + design tokens\n- Accessibility requirements\n- Usage example\n\nTime savings: 5 components in 10 minutes vs 50 minutes serially"
+      },
+      {
+        id: 65,
+        title: "Phase 5: Page Assembly & Integration",
+        category: "rapid-prototyping",
+        role: "You are a page composition specialist who assembles complete pages from components following design mockups exactly.",
+        task: "Generate prompt for assembling complete page using implemented components, matching Figma mockup layout precisely.",
+        context: "Page to build: [Home/Dashboard/Product/etc.]\nFigma reference: [URL with node-id]\nComponents available: [list implemented components]\nLayout structure: [from Phase 2 extraction]\n\nGoal: Pixel-perfect page matching Figma in < 5 minutes",
+        reasoning: "Page assembly with existing components is fast when given clear structure. Reference to Figma ensures fidelity, component reuse prevents duplication, and structured prompts ensure completeness.",
+        outcome: "Cursor Page Assembly Prompt:\n\n\"Create [PageName].tsx matching this Figma layout:\n[Figma URL with node-id]\n\nPage Structure:\n1. Header (use ./components/Header)\n   - Logo left\n   - Nav center (Home, Features, Pricing, Contact)\n   - CTA button right\n\n2. Hero Section\n   - Heading: '[exact text]'\n   - Subheading: '[exact text]'\n   - 2 CTAs: Primary 'Get Started', Secondary 'Learn More'\n   - Image right side (use placeholder: unsplash/800x600)\n\n3. Features Section (3-column grid)\n   - Use Card component x3\n   - Icons: [icon names from lucide-react]\n   - Content: [provide copy]\n\n4. Footer (use ./components/Footer)\n\nSpacing:\n- Section gaps: 96px desktop, 64px mobile\n- Component gaps: 24px\n- Container max-width: 1280px, padding: 48px\n\nMake responsive:\n- Mobile: Stack everything, full-width\n- Tablet: 2-column grid\n- Desktop: Full layout\n\nEnsure:\n- Matches Figma spacing exactly\n- All components properly imported\n- Responsive behavior smooth\n- Ready to preview immediately\"\n\nOutput: Complete page in 5 minutes"
+      },
+      {
+        id: 66,
+        title: "Phase 6: Iterative Refinement Loop",
+        category: "rapid-prototyping",
+        role: "You are a quality assurance specialist who runs systematic refinement passes to achieve production-ready polish.",
+        task: "Create structured refinement checklist and prompts for each quality dimension, ensuring nothing is missed.",
+        context: "Current state: Functional mockup assembled\nRefinement dimensions:\n1. Visual fidelity (match Figma)\n2. Responsive behavior (all breakpoints)\n3. Interactions (hover, focus, active)\n4. Accessibility (WCAG 2.1 AA)\n5. Performance (load time, smoothness)\n\nGoal: Production-ready in 3 refinement passes",
+        reasoning: "Systematic refinement prevents ad-hoc fixes. Dimension-focused passes ensure comprehensive coverage, checklists catch details, and iterative approach enables incremental improvement without overwhelming changes.",
+        outcome: "Refinement Pass Structure:\n\n**Pass 1 - Visual Fidelity:**\nCursor prompt:\n\"Audit current implementation against Figma:\n- Compare spacing (use browser DevTools)\n- Verify colors match design tokens exactly\n- Check typography (size, weight, line-height)\n- Align borders, shadows, radius\n- List all discrepancies found\n- Fix all discrepancies\"\n\n**Pass 2 - Responsive + Interactions:**\nCursor prompt:\n\"Enhance responsive and interactive behavior:\n- Test all breakpoints (320px, 768px, 1024px, 1440px)\n- Add hover states to all interactive elements\n- Implement focus styles (keyboard navigation)\n- Add smooth transitions (200ms)\n- Test on actual mobile device\n- Fix any layout breaks\"\n\n**Pass 3 - Accessibility + Performance:**\nCursor prompt:\n\"Final quality pass:\n- Add ARIA labels to all interactive elements\n- Ensure keyboard navigation works everywhere\n- Check color contrast ratios (use tool)\n- Optimize images (lazy loading, modern formats)\n- Remove unused CSS\n- Test with screen reader\n- Verify no console errors\"\n\nQuality gates:\n✓ Matches Figma within 2px tolerance\n✓ Works smoothly 320px - 1920px\n✓ All interactions feel responsive\n✓ Passes axe DevTools scan\n✓ Lighthouse score > 90\n\nTime: 15-20 minutes total for all passes"
+      },
+      {
+        id: 67,
+        title: "Workflow Template Generator",
+        category: "rapid-prototyping",
+        role: "You are a workflow automation architect who creates reusable templates for repeating the entire design-to-code process efficiently.",
+        task: "Generate complete workflow template with all prompts, checklists, and file structures for instant reuse on future projects.",
+        context: "Successful workflow completed:\n- Phases 1-6 executed\n- Project delivered in [X hours]\n- Patterns identified for reuse\n\nTemplate scope:\n- Figma Make prompts\n- Cursor scaffolding prompts\n- Component batch prompts\n- Refinement checklists\n- File structure templates",
+        reasoning: "Template creation converts one-time effort into reusable asset. Standardized prompts ensure consistency, checklists prevent omissions, documented patterns enable team scaling, and templates reduce future project time by 60%.",
+        outcome: "Create Workflow Template Package:\n\n**1. Project Brief Template** (YAML/JSON):\n```yaml\nproject:\n  name: \n  type: [landing/dashboard/app]\n  timeline: [hours]\n  \ndesign_system:\n  colors:\n    primary: \n    secondary: \n  typography:\n    heading: \n    body: \n  \nfeatures:\n  - \n  - \n  \ncomponents:\n  atoms: []\n  molecules: []\n  organisms: []\n```\n\n**2. Phase Prompts Library:**\n- `01-figma-make-prompt.md` (template with fill-in-blanks)\n- `02-design-extraction.md`\n- `03-cursor-scaffold.md`\n- `04-component-batch.md`\n- `05-page-assembly.md`\n- `06-refinement-passes.md`\n\n**3. Quality Checklists:**\n- Design fidelity checklist (20 items)\n- Accessibility checklist (15 items)\n- Responsive checklist (12 items)\n- Performance checklist (10 items)\n\n**4. File Structure Templates:**\n```\ntemplates/\n  react-landing-page/\n  react-dashboard/\n  react-app/\n```\n\n**5. Time Estimates:**\n- Phase 1: 10 min\n- Phase 2: 5 min\n- Phase 3: 2 min\n- Phase 4: 15 min\n- Phase 5: 5 min\n- Phase 6: 20 min\nTotal: ~60 minutes for complete mockup\n\n**6. Automation Scripts:**\n- Project setup script\n- Token converter (Figma → Tailwind)\n- Component generator\n\nNext project: Fill template, execute prompts, done in 60 min"
+      },
+      {
+        id: 68,
+        title: "Parallel Workflow Optimization",
+        category: "rapid-prototyping",
+        role: "You are a workflow optimization specialist who identifies parallel work opportunities to compress timeline through concurrent execution.",
+        task: "Analyze current linear workflow and restructure for maximum parallelization, reducing total time by 40-50%.",
+        context: "Current workflow: 6 phases, sequential execution\nTotal time: ~60 minutes\nBottlenecks:\n- Waiting for design extraction before coding\n- Serial component implementation\n- Single-pass refinement\n\nResources: Claude Desktop + Cursor (can work simultaneously)",
+        reasoning: "Parallelization exploits multiple AI instances working concurrently. Independent tasks can run simultaneously, batched operations reduce overhead, and smart dependencies enable early starts on dependent tasks.",
+        outcome: "Optimized Parallel Workflow:\n\n**Timeline Compression Strategy:**\n\n**T+0 min (Start - Claude Desktop):**\n- Launch Figma Make with AI design generation\n- Simultaneously: Draft component specifications based on brief\n\n**T+5 min (Parallel Work):**\nClaude Desktop Track:\n- Extract design tokens from generated Figma\n- Create component inventory\n- Document layout structure\n\nCursor Track (can start before extraction complete):\n- Scaffold project with anticipated structure\n- Install dependencies\n- Setup Tailwind with base configuration\n\n**T+10 min (Batch Implementation):**\nCursor - 3 parallel instances:\n- Instance 1: Implement atoms (Button, Input, Badge)\n- Instance 2: Implement molecules (Card, FormField)\n- Instance 3: Setup layouts (Header, Footer)\n\nClaude Desktop:\n- Refine design tokens from actual Figma\n- Prepare page assembly specifications\n\n**T+20 min (Assembly + First Refinement):**\nCursor:\n- Assemble main page with components\n- First refinement pass (visual fidelity)\n\nClaude Desktop:\n- Generate refinement checklists\n- Prepare accessibility audit\n\n**T+30 min (Final Refinement):**\nCursor:\n- Second pass (responsive + interactions)\n- Third pass (accessibility + performance)\n\nClaude Desktop:\n- Documentation generation\n- Deployment preparation\n\n**Total Time: 35-40 minutes** (vs 60 minutes sequential)\n**Time Savings: 33-40%**\n\nKey Optimizations:\n1. Start coding before design fully extracted\n2. Batch component implementation (3x faster)\n3. Overlap assembly with refinement prep\n4. Concurrent documentation and polish\n\nDependency Management:\n- Allow \"good enough\" early starts\n- Use placeholders for undefined values\n- Refine in later passes"
+      },
+      {
+        id: 69,
+        title: "Quality Gate Automation",
+        category: "rapid-prototyping",
+        role: "You are a quality automation engineer who builds automated checks preventing low-quality outputs from progressing through workflow.",
+        task: "Create automated quality gates with clear pass/fail criteria for each workflow phase, ensuring consistent output quality.",
+        context: "Workflow phases: 6 stages\nQuality dimensions:\n- Design fidelity\n- Code quality\n- Accessibility\n- Performance\n- Completeness\n\nImplementation: Cursor commands + manual checklists",
+        reasoning: "Automated gates catch issues early when fixes are cheap, objective criteria prevent subjective quality debates, blocking bad outputs prevents compounding problems, and consistent quality enables reliable timelines.",
+        outcome: "Quality Gate System:\n\n**Gate 1 - Post Design Generation:**\nAutomated checks (Cursor):\n```bash\n# Check Figma file has required frames\nfigma-cli verify frames --required \"Header,Hero,Features,Footer\"\n\n# Validate design tokens extractable\nfigma-cli extract tokens --validate\n```\n\nManual checklist:\n□ All core features visible in design\n□ Design system colors applied\n□ Component hierarchy clear\n□ Layout structure logical\n\n**Gate 2 - Post Token Extraction:**\nAutomated validation:\n```typescript\n// validate-tokens.ts\nfunction validateTokens(tokens) {\n  assert(tokens.colors.primary, 'Primary color missing');\n  assert(tokens.spacing.length >= 6, 'Spacing scale incomplete');\n  assert(tokens.typography.h1, 'Heading styles missing');\n}\n```\n\nManual checklist:\n□ All colors from design captured\n□ Spacing scale systematic (4px/8px base)\n□ Typography scale complete (H1-H6, body)\n□ Component inventory matches design\n\n**Gate 3 - Post Project Scaffold:**\nAutomated checks:\n```bash\n# Verify project builds\nnpm run build\n\n# Check TypeScript compilation\ntsc --noEmit\n\n# Validate file structure\ntest -f src/components/Button.tsx\n```\n\nManual checklist:\n□ Project runs with `npm run dev`\n□ No TypeScript errors\n□ All planned files created\n□ Tailwind config has design tokens\n\n**Gate 4 - Post Component Implementation:**\nAutomated tests:\n```typescript\n// Run component tests\nnpm run test\n\n// Accessibility scan\nnpm run test:a11y\n```\n\nManual checklist:\n□ All variants implemented\n□ TypeScript interfaces complete\n□ Components render without errors\n□ Props match specifications\n\n**Gate 5 - Post Page Assembly:**\nAutomated validation:\n```bash\n# Visual regression test\nnpm run test:visual -- --compare-to-figma\n\n# Lighthouse audit\nlighthouse http://localhost:5173 --output json\n```\n\nManual checklist:\n□ Layout matches Figma structure\n□ All sections present\n□ Responsive breakpoints work\n□ No console errors\n\n**Gate 6 - Pre-Deployment:**\nFinal automated checks:\n```bash\n# Full test suite\nnpm run test:all\n\n# Build production bundle\nnpm run build\n\n# Check bundle size\nsize-limit\n\n# Accessibility audit\npa11y http://localhost:5173\n```\n\nFinal checklist:\n□ Lighthouse score > 90\n□ No accessibility violations\n□ Bundle size < target\n□ All links/buttons work\n□ Mobile tested on real device\n\n**Gate Failure Protocol:**\n- Red: Blocking issue, must fix before continuing\n- Yellow: Warning, document and address in refinement\n- Green: Passed, proceed to next phase\n\nAutomation level: 60% automated, 40% manual review"
+      },
+      {
+        id: 70,
+        title: "Reusable Component Library Extraction",
+        category: "rapid-prototyping",
+        role: "You are a component library architect who extracts reusable patterns from rapid prototypes to build growing component libraries.",
+        task: "Analyze completed rapid prototypes, identify reusable patterns, and extract them into versioned component library for future projects.",
+        context: "Completed projects: [list 3-5 recent mockups]\nCommon patterns identified:\n- Similar buttons across projects\n- Repeated card structures\n- Standard form patterns\n- Consistent navigation patterns\n\nGoal: Build library that reduces future project time by 50%",
+        reasoning: "Rapid prototypes often reinvent common patterns. Extracting reusable components creates compounding efficiency, versioned libraries enable controlled updates, and shared components ensure consistency across projects.",
+        outcome: "Component Library Extraction Process:\n\n**Step 1 - Pattern Analysis:**\nCursor prompt:\n\"Analyze these 5 projects and identify common patterns:\n[List project directories]\n\nFor each pattern:\n- How many projects use it?\n- What variations exist?\n- What's the most flexible API?\n- Can it be generalized?\n\nPrioritize by: frequency × reusability\"\n\n**Step 2 - Component Generalization:**\nFor each high-priority pattern:\n\n\"Extract [ComponentName] as reusable library component:\n\nCurrent implementations:\n- Project 1: [path/to/component]\n- Project 2: [path/to/component]\n- Project 3: [path/to/component]\n\nCreate generalized version:\n1. Combine all variant requirements\n2. Design flexible props API\n3. Support all use cases from projects\n4. Add comprehensive TypeScript types\n5. Include usage documentation\n6. Add Storybook stories for all variants\n\nGenerate:\n- src/components/[Name]/[Name].tsx\n- src/components/[Name]/[Name].stories.tsx\n- src/components/[Name]/[Name].test.tsx\n- src/components/[Name]/README.md\"\n\n**Step 3 - Library Structure:**\n```\nmy-component-library/\n  src/\n    components/\n      Button/\n        Button.tsx\n        Button.stories.tsx\n        Button.test.tsx\n        README.md\n      Card/\n      Input/\n      [...20 more components]\n    tokens/\n      colors.ts\n      spacing.ts\n      typography.ts\n    utils/\n      cn.ts\n    index.ts (exports)\n  package.json\n  README.md\n  CHANGELOG.md\n```\n\n**Step 4 - NPM Package Setup:**\n```json\n{\n  \"name\": \"@yourname/ui-components\",\n  \"version\": \"1.0.0\",\n  \"main\": \"dist/index.js\",\n  \"types\": \"dist/index.d.ts\",\n  \"files\": [\"dist\"],\n  \"peerDependencies\": {\n    \"react\": \"^18.0.0\",\n    \"tailwindcss\": \"^3.0.0\"\n  }\n}\n```\n\n**Step 5 - Future Project Integration:**\nNew project setup becomes:\n```bash\nnpm install @yourname/ui-components\n```\n\nCursor prompt for new projects:\n\"Create landing page using components from @yourname/ui-components:\n\nAvailable components:\n- Button (5 variants)\n- Card (3 layouts)\n- Input (8 field types)\n- Navigation\n- Hero\n- Footer\n\nBuild: [page description]\nImport from: '@yourname/ui-components'\nDon't recreate components, only compose them.\"\n\n**Impact:**\n- First project: 60 minutes (build everything)\n- Second project: 40 minutes (some reuse)\n- Fifth project: 20 minutes (mostly assembly)\n- Tenth project: 15 minutes (pure composition)\n\n**ROI Calculation:**\nTime to build library: 8 hours\nTime saved per project: 40 minutes\nBreak-even: 12 projects\nProjects per year: ~50\nAnnual savings: ~33 hours"
+      },
+      {
+        id: 71,
+        title: "Complete Rapid Prototyping Workflow",
+        category: "rapid-prototyping",
+        role: "You are a systematic workflow architect who executes complete design-to-code processes using the documented 6-phase rapid prototyping methodology.",
+        task: "Execute the complete rapid prototyping workflow from product concept to production-ready mockup following the systematic 6-phase process.",
+        context: "Workflow Reference: See RAPID-PROTOTYPING-WORKFLOW-GUIDE.md\n\nProject to build: [product type]\nTimeline: 35-60 minutes\nTools: Figma Make + Claude Desktop + Cursor\nQuality target: Production-ready, Lighthouse > 90\n\nPhases to execute:\n1. AI Design Generation (10 min)\n2. Design Extraction (5 min)\n3. Project Scaffolding (2 min)\n4. Component Implementation (15 min)\n5. Page Assembly (5 min)\n6. Quality Refinement (20 min)",
+        reasoning: "Systematic workflows eliminate decision fatigue, templated prompts ensure consistency, quality gates catch issues early, and documented processes enable team scaling. The 6-phase approach balances speed with quality through structured execution.",
+        outcome: "Execute complete workflow:\n\n**Phase 1:** Use Prompt #61 (Figma Make generation)\n- Structured prompt with features + constraints\n- Output: Production-ready Figma mockup\n\n**Phase 2:** Use Prompt #62 (Design extraction)\n- Extract tokens, components, layout specs\n- Output: tokens.json + component specs\n\n**Phase 3:** Use Prompt #63 (Cursor scaffolding)\n- Generate complete project in 2 minutes\n- Output: Runnable React + TypeScript + Tailwind project\n\n**Phase 4:** Use Prompt #64 (Component batching)\n- Implement atoms → molecules → organisms\n- Output: 10-15 production components\n\n**Phase 5:** Use Prompt #65 (Page assembly)\n- Compose page from components\n- Output: Complete page matching Figma\n\n**Phase 6:** Use Prompt #66 (Refinement loop)\n- 3 passes: Visual → Interactive → Accessible\n- Output: Production-ready mockup\n\n**Quality Gates:**\n✓ Gate 1: Design complete\n✓ Gate 2: Tokens extracted\n✓ Gate 3: Project builds\n✓ Gate 4: Components compile\n✓ Gate 5: Page renders\n✓ Gate 6: Lighthouse > 90\n\n**Advanced Options:**\n- Use Prompt #68 for parallel execution (35 min)\n- Use Prompt #69 for automated quality gates\n- Use Prompt #70 to extract reusable components\n\nFinal deliverable: Production mockup in 35-60 minutes"
+      }
+    ];
+
+
+    let currentFilter = 'all';
+    let searchTerm = '';
+
+    function renderPrompts() {
+      const grid = document.getElementById('promptGrid');
+      const emptyState = document.getElementById('emptyState');
+      
+      const filteredPrompts = prompts.filter(prompt => {
+        const matchesCategory = currentFilter === 'all' || prompt.category === currentFilter;
+        const matchesSearch = searchTerm === '' || 
+          prompt.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          prompt.role.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          prompt.task.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          prompt.category.toLowerCase().includes(searchTerm.toLowerCase());
+        
+        return matchesCategory && matchesSearch;
+      });
+
+      document.getElementById('filteredCount').textContent = filteredPrompts.length;
+
+      if (filteredPrompts.length === 0) {
+        grid.style.display = 'none';
+        emptyState.style.display = 'block';
+        return;
+      }
+
+      grid.style.display = 'grid';
+      emptyState.style.display = 'none';
+
+      grid.innerHTML = filteredPrompts.map(prompt => `
+        <div class="prompt-card" data-id="${prompt.id}">
+          <div class="prompt-header">
+            <div class="prompt-meta">
+              <span class="prompt-category">${prompt.category.replace(/-/g, ' ')}</span>
+              <span class="prompt-id">#${String(prompt.id).padStart(3, '0')}</span>
+            </div>
+            <h3 class="prompt-title">${prompt.title}</h3>
+          </div>
+
+          <div class="prompt-section">
+            <div class="prompt-section-label">Role</div>
+            <div class="prompt-section-content">${prompt.role}</div>
+          </div>
+
+          <div class="prompt-section">
+            <div class="prompt-section-label">Task</div>
+            <div class="prompt-section-content">${prompt.task}</div>
+          </div>
+
+          <div class="prompt-actions">
+            <button class="btn btn-primary copy-btn" data-id="${prompt.id}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy
+            </button>
+            <button class="btn btn-secondary view-btn" data-id="${prompt.id}">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              View Full
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      // Add event listeners
+      document.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(e.currentTarget.dataset.id);
+          const prompt = prompts.find(p => p.id === id);
+          copyPrompt(prompt, e.currentTarget);
+        });
+      });
+
+      document.querySelectorAll('.view-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const id = parseInt(e.currentTarget.dataset.id);
+          const prompt = prompts.find(p => p.id === id);
+          showFullPrompt(prompt);
+        });
+      });
+    }
+
+    function formatPromptText(prompt) {
+      return `ROLE:\n${prompt.role}\n\nTASK:\n${prompt.task}\n\nCONTEXT:\n${prompt.context}\n\nREASONING:\n${prompt.reasoning}\n\nOUTCOME:\n${prompt.outcome}`;
+    }
+
+    function copyPrompt(prompt, button) {
+      const text = formatPromptText(prompt);
+      navigator.clipboard.writeText(text).then(() => {
+        const originalHTML = button.innerHTML;
+        button.innerHTML = `
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          Copied
+        `;
+        button.classList.add('copied');
+        
+        setTimeout(() => {
+          button.innerHTML = originalHTML;
+          button.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    function showFullPrompt(prompt) {
+      const modal = document.createElement('div');
+      modal.className = 'modal-overlay';
+      
+      modal.innerHTML = `
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <div class="prompt-meta" style="margin-bottom: 12px;">
+                <span class="prompt-category">${prompt.category.replace(/-/g, ' ')}</span>
+                <span class="prompt-id">#${String(prompt.id).padStart(3, '0')}</span>
+              </div>
+              <h2 class="prompt-title" style="font-size: 20px;">${prompt.title}</h2>
+            </div>
+            <button class="modal-close">×</button>
+          </div>
+          
+          <div class="modal-body">
+            <div class="prompt-section">
+              <div class="prompt-section-label">Role</div>
+              <div class="prompt-section-content">${prompt.role}</div>
+            </div>
+
+            <div class="prompt-section">
+              <div class="prompt-section-label">Task</div>
+              <div class="prompt-section-content">${prompt.task}</div>
+            </div>
+
+            <div class="prompt-section">
+              <div class="prompt-section-label">Context</div>
+              <div class="prompt-section-content">${prompt.context.replace(/\n/g, '<br>')}</div>
+            </div>
+
+            <div class="prompt-section">
+              <div class="prompt-section-label">Reasoning</div>
+              <div class="prompt-section-content">${prompt.reasoning}</div>
+            </div>
+
+            <div class="prompt-section">
+              <div class="prompt-section-label">Outcome</div>
+              <div class="prompt-section-content">${prompt.outcome.replace(/\n/g, '<br>')}</div>
+            </div>
+          </div>
+          
+          <div class="modal-footer">
+            <button class="btn btn-primary" style="width: 100%;" id="modalCopyBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              Copy Complete Prompt
+            </button>
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(modal);
+
+      modal.querySelector('.modal-close').onclick = () => modal.remove();
+      modal.onclick = (e) => {
+        if (e.target === modal) modal.remove();
+      };
+
+      document.getElementById('modalCopyBtn').onclick = function() {
+        copyPrompt(prompt, this);
+      };
+    }
+
+    // Event listeners
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchTerm = e.target.value;
+      renderPrompts();
+    });
+
+    document.querySelectorAll('.filter-tag').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.filter-tag').forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        currentFilter = e.target.dataset.category;
+        renderPrompts();
+      });
+    });
+
+    // Initial render
+    renderPrompts();
+  </script>
+</body>
+</html>
